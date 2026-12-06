@@ -1,0 +1,16 @@
+{
+  "name": "chessarena",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @chessarena/web",
+    "build": "npm run build -w @chessarena/web",
+    "lint": "npm run lint -w @chessarena/web",
+    "typecheck": "npm run typecheck -w @chessarena/web",
+    "test": "npm run test -w @chessarena/web"
+  }
+}

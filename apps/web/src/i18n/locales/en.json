@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "play": "Play",
+    "analysis": "Analysis",
+    "puzzles": "Puzzles",
+    "learn": "Learn",
+    "openings": "Openings",
+    "leaderboard": "Leaderboard",
+    "settings": "Settings",
+    "profile": "Profile",
+    "login": "Log in",
+    "register": "Sign up",
+    "more": "More"
+  },
+  "common": {
+    "white": "White",
+    "black": "Black",
+    "vsComputer": "Play vs Computer",
+    "online": "Play Online",
+    "passAndPlay": "Pass & Play",
+    "friend": "Challenge a Friend",
+    "newGame": "New game",
+    "rematch": "Rematch",
+    "resign": "Resign",
+    "draw": "Draw",
+    "flip": "Flip board",
+    "undo": "Undo",
+    "hint": "Hint"
+  }
+}

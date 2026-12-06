@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-content: var(--content);
+  --color-content-muted: var(--content-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-line: var(--line);
+  --color-board-light: var(--board-light);
+  --color-board-dark: var(--board-dark);
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Dark is the default; .light on <html> switches themes. */
+:root {
+  --surface: #131722;
+  --surface-2: #1c2130;
+  --surface-3: #262c3d;
+  --content: #e8ebf2;
+  --content-muted: #9aa3b8;
+  --accent: #5fa855;
+  --accent-hover: #6dbb62;
+  --line: #2f3648;
+  --board-light: #e9edcc;
+  --board-dark: #779556;
+}
+
+:root.light {
+  --surface: #f7f8fa;
+  --surface-2: #ffffff;
+  --surface-3: #eef0f4;
+  --content: #1a1f2b;
+  --content-muted: #5c6478;
+  --accent: #3f8f37;
+  --accent-hover: #347730;
+  --line: #dde1e9;
+  --board-light: #e9edcc;
+  --board-dark: #779556;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--content);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,170 @@
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { Chess } from 'chess.js';
+import type { Color, PieceSymbol, Square } from '@/lib/chess/game';
+import { BOARD_THEMES, useBoardSettings } from './boardSettings';
+import { Arrows, PromotionDialog, SquareCell } from './BoardParts';
+
+export interface BoardProps {
+  fen: string;
+  orientation?: Color;
+  /** Which side the user may move, if any. */
+  movable?: Color | null;
+  onMove?: (from: Square, to: Square, promotion?: PieceSymbol) => boolean;
+  lastMove?: { from: Square; to: Square } | null;
+  checkSquare?: Square | null;
+  hintMoves?: Square[];
+  arrows?: { from: Square; to: Square; color?: string }[];
+}
+
+const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const;
+const RANKS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+
+export const Board = memo(function Board({
+  fen,
+  orientation = 'w',
+  movable = 'w',
+  onMove,
+  lastMove,
+  checkSquare,
+  hintMoves = [],
+  arrows = [],
+}: BoardProps) {
+  const settings = useBoardSettings();
+  const chess = useMemo(() => new Chess(fen), [fen]);
+  const [selected, setSelected] = useState<Square | null>(null);
+  const [dragFrom, setDragFrom] = useState<Square | null>(null);
+  const [dragOver, setDragOver] = useState<Square | null>(null);
+  const [promotion, setPromotion] = useState<{ from: Square; to: Square } | null>(null);
+  const [marks, setMarks] = useState<Set<string>>(new Set());
+
+  useEffect(() => setSelected(null), [fen]);
+
+  const board = chess.board();
+  const files = orientation === 'w' ? FILES : [...FILES].reverse();
+  const ranks = orientation === 'w' ? [...RANKS].reverse() : RANKS;
+
+  const legalDests = useMemo(() => {
+    if (!selected) return new Map<Square, boolean>();
+    const map = new Map<Square, boolean>();
+    for (const m of chess.moves({ square: selected, verbose: true })) {
+      map.set(m.to, Boolean(m.captured));
+    }
+    return map;
+  }, [chess, selected]);
+
+  const isPromotion = useCallback(
+    (from: Square, to: Square) =>
+      chess.moves({ square: from, verbose: true }).some((m) => m.to === to && m.promotion),
+    [chess],
+  );
+
+  const attemptMove = useCallback(
+    (from: Square, to: Square, promo?: PieceSymbol) => {
+      if (!onMove) return;
+      if (isPromotion(from, to) && !promo) {
+        setPromotion({ from, to });
+        return;
+      }
+      onMove(from, to, promo);
+      setSelected(null);
+    },
+    [onMove, isPromotion],
+  );
+
+  const handleSquare = (square: Square, pieceColor: Color | undefined) => {
+    if (promotion) return;
+    if (selected && legalDests.has(square)) {
+      attemptMove(selected, square);
+      return;
+    }
+    const canSelect = movable !== null && movable === chess.turn() && pieceColor === movable;
+    setSelected(canSelect ? (selected === square ? null : square) : null);
+  };
+
+  const theme = BOARD_THEMES[settings.theme];
+  const dests = new Set<Square>([...legalDests.keys(), ...hintMoves]);
+  const showCoords = settings.coordinates;
+
+  return (
+    <div className="relative w-full select-none" style={{ aspectRatio: '1 / 1' }}>
+      <div
+        role="grid"
+        aria-label="Chess board"
+        className="grid h-full w-full grid-cols-8 grid-rows-8 overflow-hidden rounded-md"
+      >
+        {ranks.map((rank) =>
+          files.map((file) => {
+            const square = `${file}${rank}` as Square;
+            const fileIndex = FILES.indexOf(file);
+            const cell = board[8 - rank][fileIndex];
+            const isLight = (fileIndex + rank) % 2 === 1;
+            const isSelected = selected === square;
+            const isDest = dests.has(square);
+            const isCapture = Boolean(legalDests.get(square));
+            const isLast = lastMove && (lastMove.from === square || lastMove.to === square);
+            return (
+              <SquareCell
+                key={square}
+                square={square}
+                file={file}
+                rank={rank}
+                cell={cell}
+                light={isLight}
+                theme={theme}
+                pieceSet={settings.pieceSet}
+                selected={isSelected}
+                dest={isDest}
+                capture={isCapture}
+                last={Boolean(isLast)}
+                check={checkSquare === square}
+                marked={marks.has(square)}
+                showCoords={showCoords}
+                rankLabel={file === files[0] ? String(rank) : undefined}
+                fileLabel={rank === ranks[ranks.length - 1] ? file : undefined}
+                dragging={dragFrom === square}
+                dragOver={dragOver === square}
+                onPointerDown={() => {
+                  if (cell?.color && movable === chess.turn() && cell.color === movable) {
+                    setDragFrom(square);
+                    setSelected(square);
+                  }
+                }}
+                onPointerEnter={() => dragFrom && setDragOver(square)}
+                onPointerUp={() => {
+                  if (dragFrom && dragFrom !== square && legalDests.has(square)) {
+                    attemptMove(dragFrom, square);
+                  }
+                  setDragFrom(null);
+                  setDragOver(null);
+                }}
+                onClick={() => handleSquare(square, cell?.color)}
+                onMark={() => {
+                  const next = new Set(marks);
+                  if (next.has(square)) next.delete(square);
+                  else next.add(square);
+                  setMarks(next);
+                }}
+              />
+            );
+          }),
+        )}
+      </div>
+      <Arrows arrows={arrows} orientation={orientation} />
+      <span className="sr-only" aria-live="polite">
+        {lastMove ? `Last move ${lastMove.from} to ${lastMove.to}` : ''}
+      </span>
+      {promotion && (
+        <PromotionDialog
+          color={movable ?? 'w'}
+          pieceSet={settings.pieceSet}
+          onPick={(piece) => {
+            attemptMove(promotion.from, promotion.to, piece);
+            setPromotion(null);
+          }}
+          onCancel={() => setPromotion(null)}
+        />
+      )}
+    </div>
+  );
+});
+

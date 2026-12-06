@@ -1,0 +1,75 @@
+import { NavLink, Outlet } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { useUiStore } from '@/store/ui';
+import { brand } from '@/config/brand';
+
+const links = [
+  { to: '/play', key: 'nav.play' },
+  { to: '/analysis', key: 'nav.analysis' },
+  { to: '/puzzles', key: 'nav.puzzles' },
+  { to: '/learn', key: 'nav.learn' },
+  { to: '/openings', key: 'nav.openings' },
+  { to: '/leaderboard', key: 'nav.leaderboard' },
+];
+
+export function AppShell() {
+  const { t } = useTranslation();
+  const { theme, toggleTheme } = useUiStore();
+
+  return (
+    <div className="flex min-h-full flex-col md:flex-row">
+      <aside className="hidden w-56 shrink-0 flex-col gap-1 border-r border-line bg-surface-2 p-3 md:flex">
+        <NavLink to="/" className="mb-4 px-3 py-2 text-lg font-bold text-content">
+          {brand.name}
+        </NavLink>
+        {links.map((l) => (
+          <NavLink
+            key={l.to}
+            to={l.to}
+            className={({ isActive }) =>
+              `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                isActive ? 'bg-surface-3 text-content' : 'text-content-muted hover:text-content'
+              }`
+            }
+          >
+            {t(l.key)}
+          </NavLink>
+        ))}
+        <div className="mt-auto flex flex-col gap-1">
+          <NavLink
+            to="/settings"
+            className="rounded-lg px-3 py-2 text-sm font-medium text-content-muted hover:text-content"
+          >
+            {t('nav.settings')}
+          </NavLink>
+          <button
+            onClick={toggleTheme}
+            className="rounded-lg px-3 py-2 text-left text-sm font-medium text-content-muted hover:text-content"
+          >
+            {theme === 'dark' ? 'Light theme' : 'Dark theme'}
+          </button>
+        </div>
+      </aside>
+
+      <main className="flex-1 pb-16 md:pb-0">
+        <Outlet />
+      </main>
+
+      <nav className="fixed inset-x-0 bottom-0 z-10 flex justify-around border-t border-line bg-surface-2 py-2 md:hidden">
+        {links.slice(0, 5).map((l) => (
+          <NavLink
+            key={l.to}
+            to={l.to}
+            className={({ isActive }) =>
+              `px-2 py-1 text-xs font-medium ${
+                isActive ? 'text-accent' : 'text-content-muted'
+              }`
+            }
+          >
+            {t(l.key)}
+          </NavLink>
+        ))}
+      </nav>
+    </div>
+  );
+}
