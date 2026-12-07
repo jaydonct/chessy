@@ -5,6 +5,8 @@ import type { Color, Square } from '@/lib/chess/game';
 import type { GameApi } from './useGame';
 import { MoveList } from './MoveList';
 import { Clock } from './Clock';
+import { CapturedPieces } from './CapturedPieces';
+import { PgnPanel } from './PgnPanel';
 
 export interface GameViewProps {
   game: GameApi;
@@ -77,12 +79,15 @@ export function GameView({
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-2 py-4 sm:flex-row">
       <div className="flex flex-1 flex-col gap-2">
-        <Clock
-          color={topColor}
-          ms={times[topColor]}
-          active={!result && state.turn === topColor}
-          label={topName}
-        />
+        <div>
+          <Clock
+            color={topColor}
+            ms={times[topColor]}
+            active={!result && state.turn === topColor}
+            label={topName}
+          />
+          <CapturedPieces history={state.history} by={topColor} />
+        </div>
         <Board
           fen={viewFen}
           orientation={orientation}
@@ -100,12 +105,15 @@ export function GameView({
           checkSquare={shownCheck}
           arrows={arrows}
         />
-        <Clock
-          color={bottomColor}
-          ms={times[bottomColor]}
-          active={!result && state.turn === bottomColor}
-          label={bottomName}
-        />
+        <div>
+          <Clock
+            color={bottomColor}
+            ms={times[bottomColor]}
+            active={!result && state.turn === bottomColor}
+            label={bottomName}
+          />
+          <CapturedPieces history={state.history} by={bottomColor} />
+        </div>
       </div>
 
       <div className="flex w-full flex-col gap-3 sm:w-72">
@@ -147,6 +155,7 @@ export function GameView({
             {extraControls}
           </div>
         )}
+        <PgnPanel pgn={game.exportPgn()} fen={state.fen} />
       </div>
     </div>
   );

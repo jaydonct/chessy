@@ -11,6 +11,9 @@
     "build": "npm run build -w @chessarena/web",
     "lint": "npm run lint -w @chessarena/web",
     "typecheck": "npm run typecheck -w @chessarena/web",
-    "test": "npm run test -w @chessarena/web"
+    "test": "npm run test -w @chessarena/web",
+    "dev:server": "npm run dev -w @chessarena/server",
+    "start:server": "npm run start -w @chessarena/server",
+    "typecheck:server": "npm --workspace @chessarena/server exec tsc --noEmit"
   }
 }

@@ -1,0 +1,90 @@
+import { useParams, Link } from 'react-router-dom';
+import { Board } from '@/features/board/Board';
+import { Button } from '@/components/ui/Button';
+import { useOnlineGame } from '@/features/online/useOnlineGame';
+import { formatClock } from '@/lib/clock/clock';
+import type { Square } from '@/lib/chess/game';
+
+export default function OnlineGamePage() {
+  const { id } = useParams();
+  const online = useOnlineGame(id ?? null);
+  const { state } = online;
+
+  if (!state) {
+    return <p className="p-8 text-content-muted">Connecting to game…</p>;
+  }
+
+  if (!state.started) {
+    return (
+      <div className="mx-auto max-w-md px-4 py-16 text-center">
+        <h1 className="mb-2 text-xl font-bold">Waiting for your opponent</h1>
+        <p className="mb-4 text-sm text-content-muted">Share this link:</p>
+        <code className="block break-all rounded bg-surface-3 p-3 text-xs">{window.location.href}</code>
+      </div>
+    );
+  }
+
+  const myColor = state.myColor ?? 'w';
+  const topName = myColor === 'w' ? state.blackName : state.whiteName;
+  const bottomName = myColor === 'w' ? state.whiteName : state.blackName;
+  const topColor = myColor === 'w' ? 'b' : 'w';
+  const turn = state.fen.includes(' b ') ? 'b' : 'w';
+
+  return (
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-2 py-4 sm:flex-row">
+      <div className="flex flex-1 flex-col gap-2">
+        <div className="flex justify-between rounded-lg bg-surface-2 px-3 py-2 font-mono">
+          <span className="font-sans text-sm">{topName}</span>
+          <span>{formatClock(topColor === 'w' ? state.clock.white : state.clock.black)}</span>
+        </div>
+        <Board
+          fen={state.fen}
+          orientation={myColor}
+          movable={!state.result && turn === myColor ? myColor : null}
+          onMove={(from, to, promo) => {
+            online.move(from, to, promo);
+            return true;
+          }}
+          lastMove={state.lastMove as { from: Square; to: Square } | null}
+        />
+        <div className="flex justify-between rounded-lg bg-surface-2 px-3 py-2 font-mono">
+          <span className="font-sans text-sm">{bottomName}</span>
+          <span>{formatClock(myColor === 'w' ? state.clock.white : state.clock.black)}</span>
+        </div>
+      </div>
+      <div className="w-full sm:w-72">
+        {state.result ? (
+          <div className="rounded-xl border border-line bg-surface-2 p-4 text-center">
+            <p className="text-lg font-bold">
+              {state.result === '1/2-1/2' ? 'Draw' : state.result === '1-0' ? 'White wins' : 'Black wins'}
+            </p>
+            <p className="text-sm text-content-muted">{state.termination}</p>
+            <Link to="/play" className="mt-3 inline-block text-accent underline">
+              Back to play
+            </Link>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {online.drawOffered && (
+              <div className="rounded bg-surface-2 p-2 text-sm">
+                <p className="mb-1">{online.drawOffered} offers a draw.</p>
+                <div className="flex gap-2">
+                  <Button className="px-2 py-1 text-xs" onClick={online.acceptDraw}>
+                    Accept
+                  </Button>
+                </div>
+              </div>
+            )}
+            <Button variant="danger" onClick={online.resign}>
+              Resign
+            </Button>
+            <Button variant="secondary" onClick={online.offerDraw}>
+              Offer draw
+            </Button>
+          </div>
+        )}
+        {!online.connected && <p className="mt-2 text-xs text-red-400">Reconnecting…</p>}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,67 @@
+import { useBoardSettings, type BoardTheme, type PieceSet } from '@/features/board/boardSettings';
+import { useUiStore } from '@/store/ui';
+import { Card } from '@/components/ui/Card';
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-3 border-b border-line py-3 last:border-0">
+      <span className="text-sm">{label}</span>
+      {children}
+    </div>
+  );
+}
+
+const select = 'rounded-lg bg-surface-3 px-2 py-1 text-sm';
+
+export default function SettingsPage() {
+  const b = useBoardSettings();
+  const { theme, toggleTheme } = useUiStore();
+
+  return (
+    <div className="mx-auto max-w-xl px-4 py-8">
+      <h1 className="mb-4 text-2xl font-bold">Settings</h1>
+      <Card>
+        <Row label="Theme">
+          <button onClick={toggleTheme} className={select}>
+            {theme === 'dark' ? 'Dark' : 'Light'}
+          </button>
+        </Row>
+        <Row label="Piece set">
+          <select
+            value={b.pieceSet}
+            onChange={(e) => b.setPieceSet(e.target.value as PieceSet)}
+            className={select}
+          >
+            <option value="cburnett">Cburnett</option>
+            <option value="merida">Merida</option>
+          </select>
+        </Row>
+        <Row label="Board theme">
+          <select
+            value={b.theme}
+            onChange={(e) => b.setTheme(e.target.value as BoardTheme)}
+            className={select}
+          >
+            <option value="green">Green</option>
+            <option value="brown">Brown</option>
+            <option value="blue">Blue</option>
+            <option value="purple">Purple</option>
+          </select>
+        </Row>
+        <Row label="Coordinates">
+          <input type="checkbox" checked={b.coordinates} onChange={(e) => b.setCoordinates(e.target.checked)} />
+        </Row>
+        <Row label="Show legal moves">
+          <input
+            type="checkbox"
+            checked={b.showLegalMoves}
+            onChange={(e) => b.setShowLegalMoves(e.target.checked)}
+          />
+        </Row>
+        <Row label="Sounds">
+          <input type="checkbox" checked={b.sound} onChange={(e) => b.setSound(e.target.checked)} />
+        </Row>
+      </Card>
+    </div>
+  );
+}

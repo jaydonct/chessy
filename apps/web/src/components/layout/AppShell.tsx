@@ -1,7 +1,8 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useUiStore } from '@/store/ui';
 import { brand } from '@/config/brand';
+import { useAuthStore } from '@/store/auth';
 
 const links = [
   { to: '/play', key: 'nav.play' },
@@ -15,6 +16,8 @@ const links = [
 export function AppShell() {
   const { t } = useTranslation();
   const { theme, toggleTheme } = useUiStore();
+  const user = useAuthStore((s) => s.user);
+  const logout = useAuthStore((s) => s.logout);
 
   return (
     <div className="flex min-h-full flex-col md:flex-row">
@@ -36,6 +39,20 @@ export function AppShell() {
           </NavLink>
         ))}
         <div className="mt-auto flex flex-col gap-1">
+          {user ? (
+            <>
+              <Link to={`/profile/${user.username}`} className="rounded-lg px-3 py-2 text-sm font-medium text-content-muted hover:text-content">
+                {user.username}
+              </Link>
+              <button onClick={() => void logout()} className="rounded-lg px-3 py-2 text-left text-sm font-medium text-content-muted hover:text-content">
+                Log out
+              </button>
+            </>
+          ) : (
+            <Link to="/login" className="rounded-lg px-3 py-2 text-sm font-medium text-content-muted hover:text-content">
+              Log in
+            </Link>
+          )}
           <NavLink
             to="/settings"
             className="rounded-lg px-3 py-2 text-sm font-medium text-content-muted hover:text-content"

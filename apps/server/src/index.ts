@@ -1,0 +1,139 @@
+import express from 'express';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import cookieParser from 'cookie-parser';
+import jwt from 'jsonwebtoken';
+import { createServer } from 'node:http';
+import { z } from 'zod';
+import { createUser, db, findUserById, findUserByName, persist, verifyPassword } from './store.ts';
+import { setupRealtime } from './realtime.ts';
+
+const PORT = Number(process.env.PORT ?? 3001);
+const SECRET = process.env.CHESSARENA_SECRET ?? 'dev-secret-change-me';
+const ALLOWED = (process.env.CHESSARENA_ORIGIN ?? 'http://localhost:5173,http://localhost:5199').split(',');
+
+const app = express();
+app.use(express.json({ limit: '256kb' }));
+app.use(cookieParser());
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && ALLOWED.includes(origin)) {
+    res.header('Access-Control-Allow-Origin', origin);
+    res.header('Access-Control-Allow-Credentials', 'true');
+    res.header('Access-Control-Allow-Headers', 'Content-Type');
+    res.header('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+  }
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+
+// Naive in-memory rate limit per IP for auth endpoints.
+const attempts = new Map<string, { count: number; reset: number }>();
+function rateLimit(req: express.Request, res: express.Response, next: express.NextFunction) {
+  const ip = req.ip ?? 'unknown';
+  const now = Date.now();
+  const entry = attempts.get(ip);
+  if (!entry || entry.reset < now) {
+    attempts.set(ip, { count: 1, reset: now + 60_000 });
+    return next();
+  }
+  if (entry.count >= 20) return res.status(429).json({ error: 'Too many requests' });
+  entry.count += 1;
+  next();
+}
+
+const credentials = z.object({
+  username: z.string().min(3).max(24).regex(/^[a-zA-Z0-9_]+$/),
+  password: z.string().min(8).max(72),
+});
+
+function publicUser(u: { id: string; username: string; rating: unknown; createdAt: string }) {
+  return { id: u.id, username: u.username, rating: u.rating, createdAt: u.createdAt };
+}
+
+function authFromCookie(req: express.Request): { id: string; username: string } | null {
+  const token: unknown = req.cookies?.token;
+  if (typeof token !== 'string') return null;
+  try {
+    return jwt.verify(token, SECRET) as { id: string; username: string };
+  } catch {
+    return null;
+  }
+}
+
+app.post('/api/auth/register', rateLimit, (req, res) => {
+  const parsed = credentials.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: 'Invalid username or password' });
+  if (findUserByName(parsed.data.username)) return res.status(409).json({ error: 'Username taken' });
+  const user = createUser(parsed.data.username, parsed.data.password);
+  const token = jwt.sign({ id: user.id, username: user.username }, SECRET, { expiresIn: '7d' });
+  res.cookie('token', token, { httpOnly: true, sameSite: 'lax', maxAge: 7 * 24 * 3600 * 1000 });
+  res.json(publicUser(user));
+});
+
+app.post('/api/auth/login', rateLimit, (req, res) => {
+  const parsed = credentials.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: 'Invalid credentials' });
+  const user = findUserByName(parsed.data.username);
+  if (!user || !verifyPassword(parsed.data.password, user.passwordHash)) {
+    return res.status(401).json({ error: 'Wrong username or password' });
+  }
+  const token = jwt.sign({ id: user.id, username: user.username }, SECRET, { expiresIn: '7d' });
+  res.cookie('token', token, { httpOnly: true, sameSite: 'lax', maxAge: 7 * 24 * 3600 * 1000 });
+  res.json(publicUser(user));
+});
+
+app.post('/api/auth/logout', (_req, res) => {
+  res.clearCookie('token');
+  res.json({ ok: true });
+});
+
+app.get('/api/me', (req, res) => {
+  const claims = authFromCookie(req);
+  if (!claims) return res.status(401).json({ error: 'Not logged in' });
+  const user = findUserById(claims.id);
+  if (!user) return res.status(401).json({ error: 'Not logged in' });
+  res.json(publicUser(user));
+});
+
+app.get('/api/leaderboard', (_req, res) => {
+  const top = [...db.users]
+    .sort((a, b) => b.rating.rating - a.rating.rating)
+    .slice(0, 50)
+    .map((u, i) => ({ rank: i + 1, ...publicUser(u) }));
+  res.json(top);
+});
+
+app.get('/api/users/:username', (req, res) => {
+  const user = findUserByName(req.params.username);
+  if (!user) return res.status(404).json({ error: 'User not found' });
+  const games = db.games
+    .filter((g) => g.whiteName === user.username || g.blackName === user.username)
+    .slice(-30)
+    .reverse();
+  res.json({ ...publicUser(user), games });
+});
+
+app.get('/api/games/:id', (req, res) => {
+  const game = db.games.find((g) => g.id === req.params.id);
+  if (!game) return res.status(404).json({ error: 'Game not found' });
+  res.json(game);
+});
+
+// Serve the built web app when it exists next to the server (Docker/production).
+const webDist = join(dirname(fileURLToPath(import.meta.url)), '../../web/dist');
+if (existsSync(webDist)) {
+  app.use(express.static(webDist));
+  app.get('*', (_req, res) => res.sendFile(join(webDist, 'index.html')));
+}
+
+const server = createServer(app);
+setupRealtime(server, (req) =>
+  authFromCookie(req as express.Request));
+
+server.listen(PORT, () => {
+  console.log(`ChessArena server on http://localhost:${PORT}`);
+  persist();
+});

@@ -107,6 +107,10 @@ export class GameEngine {
     this.chess.loadPgn(pgn);
   }
 
+  loadFen(fen: string): void {
+    this.chess.load(fen);
+  }
+
   undo(): Move | null {
     return this.chess.undo();
   }

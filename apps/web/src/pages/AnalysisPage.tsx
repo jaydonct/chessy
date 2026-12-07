@@ -3,6 +3,7 @@ import { Board } from '@/features/board/Board';
 import { GameEngine, type Color, type PieceSymbol, type Square } from '@/lib/chess/game';
 import { useEngine } from '@/lib/engine/useEngine';
 import { whitePerspective } from '@/lib/engine/parse';
+import { ImportBox } from '@/features/play/ImportBox';
 
 export default function AnalysisPage() {
   const engine = useEngine();
@@ -93,6 +94,15 @@ export default function AnalysisPage() {
               </option>
             ))}
           </select>
+        </div>
+        <div className="mb-3">
+          <ImportBox
+            onLoad={(nextFen) => {
+              game.loadFen(nextFen);
+              setFen(nextFen);
+              setTurn(nextFen.split(' ')[1] === 'b' ? 'b' : 'w');
+            }}
+          />
         </div>
         <ol className="space-y-2">
           {lines.map((l) => (

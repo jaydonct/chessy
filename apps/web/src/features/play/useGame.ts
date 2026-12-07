@@ -8,6 +8,8 @@ import {
   type Termination,
 } from '@/lib/chess/game';
 import { GameClock, type TimeControl } from '@/lib/clock/clock';
+import { playSound } from '@/lib/sound';
+import { useBoardSettings } from '@/features/board/boardSettings';
 
 export type GameResult = '1-0' | '0-1' | '1/2-1/2' | null;
 
@@ -101,7 +103,16 @@ export function useGame({ timeControl = null, startFen }: UseGameOptions = {}) {
       if (!move) return false;
       const clock = clockRef.current;
       if (clock) clock.addIncrement(mover);
-      setState(deriveState(engine));
+      const next = deriveState(engine);
+      if (useBoardSettings.getState().sound) {
+        if (next.result) playSound('gameEnd');
+        else if (next.inCheck) playSound('check');
+        else if (move.promotion) playSound('promote');
+        else if (move.flags.includes('k') || move.flags.includes('q')) playSound('castle');
+        else if (move.captured) playSound('capture');
+        else playSound('move');
+      }
+      setState(next);
       return true;
     },
     [state.result, customEnd],
@@ -122,6 +133,8 @@ export function useGame({ timeControl = null, startFen }: UseGameOptions = {}) {
     if (engineRef.current.undo()) setState(deriveState(engineRef.current));
   }, []);
 
+  const exportPgn = useCallback(() => engineRef.current.pgn(), []);
+  const exportFen = useCallback(() => engineRef.current.fen(), []);
   const flip = useCallback(() => setOrientation((o) => (o === 'w' ? 'b' : 'w')), []);
   const setSide = useCallback((c: Color) => setOrientation(c), []);
 
@@ -139,6 +152,8 @@ export function useGame({ timeControl = null, startFen }: UseGameOptions = {}) {
     draw,
     undo,
     flip,
+    exportPgn,
+    exportFen,
     setSide,
     engine: engineRef.current,
   };

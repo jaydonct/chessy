@@ -82,7 +82,7 @@ export const Board = memo(function Board({
   };
 
   const theme = BOARD_THEMES[settings.theme];
-  const dests = new Set<Square>([...legalDests.keys(), ...hintMoves]);
+  const dests = new Set<Square>(settings.showLegalMoves ? [...legalDests.keys(), ...hintMoves] : hintMoves);
   const showCoords = settings.coordinates;
 
   return (

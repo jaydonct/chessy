@@ -18,14 +18,18 @@ export default function PlayHub() {
             <p className="mt-1 text-sm text-content-muted">Share the board with a friend.</p>
           </Card>
         </Link>
-        <Card className="opacity-60">
-          <h2 className="font-semibold">Play Online</h2>
-          <p className="mt-1 text-sm text-content-muted">Available in a later release.</p>
-        </Card>
-        <Card className="opacity-60">
-          <h2 className="font-semibold">Challenge a Friend</h2>
-          <p className="mt-1 text-sm text-content-muted">Available in a later release.</p>
-        </Card>
+        <Link to="/play/online">
+          <Card className="hover:border-accent">
+            <h2 className="font-semibold">Play Online</h2>
+            <p className="mt-1 text-sm text-content-muted">Quick pair or share a challenge link.</p>
+          </Card>
+        </Link>
+        <Link to="/login">
+          <Card className="hover:border-accent">
+            <h2 className="font-semibold">Account</h2>
+            <p className="mt-1 text-sm text-content-muted">Log in for rated games and leaderboards.</p>
+          </Card>
+        </Link>
       </div>
     </div>
   );
