@@ -118,11 +118,11 @@ export const Board = memo(function Board({
   const showCoords = settings.coordinates;
 
   return (
-    <div className="relative w-full select-none" style={{ aspectRatio: '1 / 1' }}>
+    <div className="board-frame relative w-full select-none">
       <div
         role="grid"
         aria-label="Chess board"
-        className="grid h-full w-full grid-cols-8 grid-rows-8 overflow-hidden rounded-md"
+        className="grid aspect-square h-full w-full grid-cols-8 grid-rows-8 overflow-hidden rounded-[8px]"
       >
         {ranks.map((rank) =>
           files.map((file) => {

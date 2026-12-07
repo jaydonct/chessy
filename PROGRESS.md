@@ -14,3 +14,4 @@ Next: Board premoves.
 
 - A: Board premoves. Board takes premoveColor; queued premoves show a hatched square, auto-play on your turn, drop if illegal (promotion defaults to queen). Wired in OnlineGamePage. Not enabled for local/computer games.
 - Fix: piece SVGs moved from root public/pieces to pps/web/public/pieces - they 404'd (SPA fallback served HTML), so boards rendered with no pieces.
+- Fix: pieces (above) + visual pass: new neutral-slate palette, Inter/JetBrains Mono stack, tighter heading tracking, recessed 3D board frame (oard-frame), refined button variants (secondary has border, primary/danger get press state).

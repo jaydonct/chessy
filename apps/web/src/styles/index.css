@@ -13,34 +13,35 @@
   --color-line: var(--line);
   --color-board-light: var(--board-light);
   --color-board-dark: var(--board-dark);
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter var', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
 }
 
 /* Dark is the default; .light on <html> switches themes. */
 :root {
-  --surface: #131722;
-  --surface-2: #1c2130;
-  --surface-3: #262c3d;
-  --content: #e8ebf2;
-  --content-muted: #9aa3b8;
-  --accent: #5fa855;
-  --accent-hover: #6dbb62;
-  --line: #2f3648;
-  --board-light: #e9edcc;
-  --board-dark: #779556;
+  --surface: #0e1116;
+  --surface-2: #161a21;
+  --surface-3: #20252e;
+  --content: #eef1f6;
+  --content-muted: #98a1b0;
+  --accent: #7ea94f;
+  --accent-hover: #8cbb58;
+  --line: #272d38;
+  --board-light: #ebecd0;
+  --board-dark: #6d8a52;
 }
 
 :root.light {
-  --surface: #f7f8fa;
+  --surface: #f2f4f7;
   --surface-2: #ffffff;
-  --surface-3: #eef0f4;
-  --content: #1a1f2b;
-  --content-muted: #5c6478;
-  --accent: #3f8f37;
-  --accent-hover: #347730;
-  --line: #dde1e9;
-  --board-light: #e9edcc;
-  --board-dark: #779556;
+  --surface-3: #e9edf2;
+  --content: #14181f;
+  --content-muted: #5b6472;
+  --accent: #6a9740;
+  --accent-hover: #5a8335;
+  --line: #dbe1e8;
+  --board-light: #ebecd0;
+  --board-dark: #6d8a52;
 }
 
 html,
@@ -54,12 +55,41 @@ body {
   background: var(--surface);
   color: var(--content);
   font-family: var(--font-sans);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings get tighter tracking so the page reads as designed, not default. */
+h1,
+h2 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 *:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+}
+
+/* Board frame: a recessed well so the board reads as an object, not a div. */
+.board-frame {
+  border-radius: 12px;
+  padding: 6px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface-3) 90%, white 10%),
+    var(--surface-2)
+  );
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.05) inset,
+    0 12px 28px -12px rgb(0 0 0 / 0.55),
+    0 2px 6px -2px rgb(0 0 0 / 0.4);
 }
 
 @media (prefers-reduced-motion: reduce) {
