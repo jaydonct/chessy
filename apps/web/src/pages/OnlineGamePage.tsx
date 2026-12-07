@@ -19,7 +19,9 @@ export default function OnlineGamePage() {
       <div className="mx-auto max-w-md px-4 py-16 text-center">
         <h1 className="mb-2 text-xl font-bold">Waiting for your opponent</h1>
         <p className="mb-4 text-sm text-content-muted">Share this link:</p>
-        <code className="block break-all rounded bg-surface-3 p-3 text-xs">{window.location.href}</code>
+        <code className="block break-all rounded bg-surface-3 p-3 text-xs">
+          {window.location.href}
+        </code>
       </div>
     );
   }
@@ -41,6 +43,7 @@ export default function OnlineGamePage() {
           fen={state.fen}
           orientation={myColor}
           movable={!state.result && turn === myColor ? myColor : null}
+          premoveColor={!state.result ? myColor : null}
           onMove={(from, to, promo) => {
             online.move(from, to, promo);
             return true;
@@ -56,7 +59,11 @@ export default function OnlineGamePage() {
         {state.result ? (
           <div className="rounded-xl border border-line bg-surface-2 p-4 text-center">
             <p className="text-lg font-bold">
-              {state.result === '1/2-1/2' ? 'Draw' : state.result === '1-0' ? 'White wins' : 'Black wins'}
+              {state.result === '1/2-1/2'
+                ? 'Draw'
+                : state.result === '1-0'
+                  ? 'White wins'
+                  : 'Black wins'}
             </p>
             <p className="text-sm text-content-muted">{state.termination}</p>
             <Link to="/play" className="mt-3 inline-block text-accent underline">

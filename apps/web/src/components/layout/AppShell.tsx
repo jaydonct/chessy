@@ -41,15 +41,24 @@ export function AppShell() {
         <div className="mt-auto flex flex-col gap-1">
           {user ? (
             <>
-              <Link to={`/profile/${user.username}`} className="rounded-lg px-3 py-2 text-sm font-medium text-content-muted hover:text-content">
+              <Link
+                to={`/profile/${user.username}`}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-content-muted hover:text-content"
+              >
                 {user.username}
               </Link>
-              <button onClick={() => void logout()} className="rounded-lg px-3 py-2 text-left text-sm font-medium text-content-muted hover:text-content">
+              <button
+                onClick={() => void logout()}
+                className="rounded-lg px-3 py-2 text-left text-sm font-medium text-content-muted hover:text-content"
+              >
                 Log out
               </button>
             </>
           ) : (
-            <Link to="/login" className="rounded-lg px-3 py-2 text-sm font-medium text-content-muted hover:text-content">
+            <Link
+              to="/login"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-content-muted hover:text-content"
+            >
               Log in
             </Link>
           )}
@@ -78,9 +87,7 @@ export function AppShell() {
             key={l.to}
             to={l.to}
             className={({ isActive }) =>
-              `px-2 py-1 text-xs font-medium ${
-                isActive ? 'text-accent' : 'text-content-muted'
-              }`
+              `px-2 py-1 text-xs font-medium ${isActive ? 'text-accent' : 'text-content-muted'}`
             }
           >
             {t(l.key)}

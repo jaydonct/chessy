@@ -1,0 +1,15 @@
+# Progress
+
+One line per finished item. Work order lives in `REST_OF_WORK.md`.
+
+- P0 lint: ESLint 9 flat config (`eslint.config.js`), `npm run lint` passes.
+- P0 compose: `docker-compose.yml`, one `app` service, data volume, secret required.
+- P0 docs: `docs/review-classification.md` matches `classify.ts`.
+- P0 tooling: Prettier configs + Husky pre-commit via lint-staged.
+- P0 CI: `.github/workflows/ci.yml`, install -> lint -> typecheck -> test -> build.
+- P1 review: `lib/review/hints.ts` wires `givesMaterial` + opening book into
+  `useReview.ts`; 7 tests added. Brilliant and Book can now appear.
+
+Next: Board premoves.
+
+- A: Board premoves. Board takes premoveColor; queued premoves show a hatched square, auto-play on your turn, drop if illegal (promotion defaults to queen). Wired in OnlineGamePage. Not enabled for local/computer games.

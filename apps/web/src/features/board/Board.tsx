@@ -14,6 +14,8 @@ export interface BoardProps {
   checkSquare?: Square | null;
   hintMoves?: Square[];
   arrows?: { from: Square; to: Square; color?: string }[];
+  /** Whose turn it is not, but who may still queue a premove (online play). */
+  premoveColor?: Color | null;
 }
 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const;
@@ -28,6 +30,7 @@ export const Board = memo(function Board({
   checkSquare,
   hintMoves = [],
   arrows = [],
+  premoveColor = null,
 }: BoardProps) {
   const settings = useBoardSettings();
   const chess = useMemo(() => new Chess(fen), [fen]);
@@ -36,6 +39,7 @@ export const Board = memo(function Board({
   const [dragOver, setDragOver] = useState<Square | null>(null);
   const [promotion, setPromotion] = useState<{ from: Square; to: Square } | null>(null);
   const [marks, setMarks] = useState<Set<string>>(new Set());
+  const [premove, setPremove] = useState<{ from: Square; to: Square } | null>(null);
 
   useEffect(() => setSelected(null), [fen]);
 
@@ -71,8 +75,34 @@ export const Board = memo(function Board({
     [onMove, isPromotion],
   );
 
+  const premoving = premoveColor !== null && premoveColor !== chess.turn();
+
+  // Play a queued premove as soon as it becomes our turn. If it is illegal after
+  // the opponent's reply, onMove rejects it and the premove is dropped.
+  useEffect(() => {
+    if (!premove || !onMove || premoving) return;
+    onMove(premove.from, premove.to, isPromotion(premove.from, premove.to) ? 'q' : undefined);
+    setPremove(null);
+  }, [premove, premoving, onMove, isPromotion]);
+
   const handleSquare = (square: Square, pieceColor: Color | undefined) => {
     if (promotion) return;
+    if (premove) {
+      // Click my queued premove square again to cancel.
+      if (square === premove.from || square === premove.to) setPremove(null);
+      return;
+    }
+    if (premoving) {
+      if (pieceColor === premoveColor) {
+        setSelected(selected === square ? null : square);
+        return;
+      }
+      if (selected && selected !== square) {
+        setPremove({ from: selected, to: square });
+        setSelected(null);
+      }
+      return;
+    }
     if (selected && legalDests.has(square)) {
       attemptMove(selected, square);
       return;
@@ -82,7 +112,9 @@ export const Board = memo(function Board({
   };
 
   const theme = BOARD_THEMES[settings.theme];
-  const dests = new Set<Square>(settings.showLegalMoves ? [...legalDests.keys(), ...hintMoves] : hintMoves);
+  const dests = new Set<Square>(
+    settings.showLegalMoves ? [...legalDests.keys(), ...hintMoves] : hintMoves,
+  );
   const showCoords = settings.coordinates;
 
   return (
@@ -118,21 +150,29 @@ export const Board = memo(function Board({
                 last={Boolean(isLast)}
                 check={checkSquare === square}
                 marked={marks.has(square)}
+                premove={premove !== null && (premove.from === square || premove.to === square)}
                 showCoords={showCoords}
                 rankLabel={file === files[0] ? String(rank) : undefined}
                 fileLabel={rank === ranks[ranks.length - 1] ? file : undefined}
                 dragging={dragFrom === square}
                 dragOver={dragOver === square}
                 onPointerDown={() => {
-                  if (cell?.color && movable === chess.turn() && cell.color === movable) {
+                  const myPiece =
+                    cell?.color && cell.color === (premoving ? premoveColor : movable);
+                  if (myPiece && (premoving || movable === chess.turn())) {
                     setDragFrom(square);
                     setSelected(square);
                   }
                 }}
                 onPointerEnter={() => dragFrom && setDragOver(square)}
                 onPointerUp={() => {
-                  if (dragFrom && dragFrom !== square && legalDests.has(square)) {
-                    attemptMove(dragFrom, square);
+                  if (dragFrom && dragFrom !== square) {
+                    if (premoving) {
+                      setPremove({ from: dragFrom, to: square });
+                      setSelected(null);
+                    } else if (legalDests.has(square)) {
+                      attemptMove(dragFrom, square);
+                    }
                   }
                   setDragFrom(null);
                   setDragOver(null);
@@ -167,4 +207,3 @@ export const Board = memo(function Board({
     </div>
   );
 });
-

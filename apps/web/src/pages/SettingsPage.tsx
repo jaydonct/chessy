@@ -49,7 +49,11 @@ export default function SettingsPage() {
           </select>
         </Row>
         <Row label="Coordinates">
-          <input type="checkbox" checked={b.coordinates} onChange={(e) => b.setCoordinates(e.target.checked)} />
+          <input
+            type="checkbox"
+            checked={b.coordinates}
+            onChange={(e) => b.setCoordinates(e.target.checked)}
+          />
         </Row>
         <Row label="Show legal moves">
           <input

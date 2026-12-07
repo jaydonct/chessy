@@ -11,7 +11,9 @@ import { setupRealtime } from './realtime.ts';
 
 const PORT = Number(process.env.PORT ?? 3001);
 const SECRET = process.env.CHESSARENA_SECRET ?? 'dev-secret-change-me';
-const ALLOWED = (process.env.CHESSARENA_ORIGIN ?? 'http://localhost:5173,http://localhost:5199').split(',');
+const ALLOWED = (
+  process.env.CHESSARENA_ORIGIN ?? 'http://localhost:5173,http://localhost:5199'
+).split(',');
 
 const app = express();
 app.use(express.json({ limit: '256kb' }));
@@ -45,7 +47,11 @@ function rateLimit(req: express.Request, res: express.Response, next: express.Ne
 }
 
 const credentials = z.object({
-  username: z.string().min(3).max(24).regex(/^[a-zA-Z0-9_]+$/),
+  username: z
+    .string()
+    .min(3)
+    .max(24)
+    .regex(/^[a-zA-Z0-9_]+$/),
   password: z.string().min(8).max(72),
 });
 
@@ -66,7 +72,8 @@ function authFromCookie(req: express.Request): { id: string; username: string } 
 app.post('/api/auth/register', rateLimit, (req, res) => {
   const parsed = credentials.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: 'Invalid username or password' });
-  if (findUserByName(parsed.data.username)) return res.status(409).json({ error: 'Username taken' });
+  if (findUserByName(parsed.data.username))
+    return res.status(409).json({ error: 'Username taken' });
   const user = createUser(parsed.data.username, parsed.data.password);
   const token = jwt.sign({ id: user.id, username: user.username }, SECRET, { expiresIn: '7d' });
   res.cookie('token', token, { httpOnly: true, sameSite: 'lax', maxAge: 7 * 24 * 3600 * 1000 });
@@ -130,8 +137,7 @@ if (existsSync(webDist)) {
 }
 
 const server = createServer(app);
-setupRealtime(server, (req) =>
-  authFromCookie(req as express.Request));
+setupRealtime(server, (req) => authFromCookie(req as express.Request));
 
 server.listen(PORT, () => {
   console.log(`ChessArena server on http://localhost:${PORT}`);

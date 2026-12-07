@@ -52,13 +52,7 @@ export default function AnalysisPage() {
           <div className="bg-content transition-all" style={{ height: `${barPercent}%` }} />
         </div>
         <div className="flex-1">
-          <Board
-            fen={fen}
-            movable={turn}
-            onMove={onMove}
-            arrows={bestArrow}
-            lastMove={null}
-          />
+          <Board fen={fen} movable={turn} onMove={onMove} arrows={bestArrow} lastMove={null} />
         </div>
       </div>
 
@@ -108,7 +102,9 @@ export default function AnalysisPage() {
           {lines.map((l) => (
             <li key={l.multipv} className="rounded-lg bg-surface-2 p-2 text-sm">
               <div className="font-mono text-xs text-content-muted">
-                {l.mate !== null ? `M${Math.abs(l.mate)}` : (whitePerspective(l, turn) / 100).toFixed(2)}
+                {l.mate !== null
+                  ? `M${Math.abs(l.mate)}`
+                  : (whitePerspective(l, turn) / 100).toFixed(2)}
                 {' · '}depth {l.depth}
               </div>
               <div className="mt-1 break-words font-mono text-xs">{l.pv.join(' ')}</div>

@@ -48,7 +48,7 @@ export function updateRating(player: GlickoPlayer, results: GlickoResult[]): Gli
   const delta = v * dSum;
 
   // Illinois root-finding for the new volatility.
-  let a = Math.log(sigma * sigma);
+  const a = Math.log(sigma * sigma);
   let A = a;
   const f = (x: number) =>
     (Math.exp(x) * (delta * delta - phi * phi - v - Math.exp(x))) /

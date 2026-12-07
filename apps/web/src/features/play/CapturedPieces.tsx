@@ -27,7 +27,12 @@ export function CapturedPieces({ history, by }: { history: HistoryEntry[]; by: '
   return (
     <div className="flex h-5 items-center gap-0.5">
       {sorted.map((p, i) => (
-        <img key={i} src={pieceUrl(pieceSet, p[0] as 'w' | 'b', p[1])} alt="" className="h-4 w-4 opacity-80" />
+        <img
+          key={i}
+          src={pieceUrl(pieceSet, p[0] as 'w' | 'b', p[1])}
+          alt=""
+          className="h-4 w-4 opacity-80"
+        />
       ))}
       {diff > 0 && <span className="ml-1 text-xs text-content-muted">+{diff}</span>}
     </div>

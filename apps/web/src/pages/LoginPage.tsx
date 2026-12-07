@@ -12,13 +12,16 @@ export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const ok = mode === 'login' ? await login(username, password) : await register(username, password);
+    const ok =
+      mode === 'login' ? await login(username, password) : await register(username, password);
     if (ok) navigate('/play');
   };
 
   return (
     <div className="mx-auto max-w-sm px-4 py-16">
-      <h1 className="mb-4 text-2xl font-bold">{mode === 'login' ? 'Log in' : 'Create an account'}</h1>
+      <h1 className="mb-4 text-2xl font-bold">
+        {mode === 'login' ? 'Log in' : 'Create an account'}
+      </h1>
       <Card>
         <form onSubmit={submit} className="space-y-3">
           <div>

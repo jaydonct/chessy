@@ -27,7 +27,9 @@ export default function PlayHub() {
         <Link to="/login">
           <Card className="hover:border-accent">
             <h2 className="font-semibold">Account</h2>
-            <p className="mt-1 text-sm text-content-muted">Log in for rated games and leaderboards.</p>
+            <p className="mt-1 text-sm text-content-muted">
+              Log in for rated games and leaderboards.
+            </p>
           </Card>
         </Link>
       </div>

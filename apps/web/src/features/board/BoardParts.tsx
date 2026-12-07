@@ -21,6 +21,7 @@ export interface SquareCellProps {
   last: boolean;
   check: boolean;
   marked: boolean;
+  premove: boolean;
   showCoords: boolean;
   rankLabel?: string;
   fileLabel?: string;
@@ -64,7 +65,12 @@ export const SquareCell = memo(function SquareCell(p: SquareCellProps) {
       )}
       {p.selected && <div className="pointer-events-none absolute inset-0 bg-yellow-300/50" />}
       {p.marked && <div className="pointer-events-none absolute inset-0 bg-red-500/50" />}
-      {p.dragOver && <div className="pointer-events-none absolute inset-0 ring-2 ring-inset ring-white/70" />}
+      {p.premove && (
+        <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(45deg,rgba(120,170,255,0.45)_0_6px,transparent_6px_12px)]" />
+      )}
+      {p.dragOver && (
+        <div className="pointer-events-none absolute inset-0 ring-2 ring-inset ring-white/70" />
+      )}
       {cell && (
         <img
           src={pieceUrl(p.pieceSet, cell.color, cell.type)}

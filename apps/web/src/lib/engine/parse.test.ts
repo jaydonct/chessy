@@ -3,8 +3,7 @@ import { parseInfo, whitePerspective } from './parse';
 
 describe('parseInfo', () => {
   it('parses a multipv cp line', () => {
-    const line =
-      'info depth 12 multipv 2 score cp -34 nodes 1000 pv e2e4 e7e5 g1f3';
+    const line = 'info depth 12 multipv 2 score cp -34 nodes 1000 pv e2e4 e7e5 g1f3';
     const [l] = parseInfo(line);
     expect(l.depth).toBe(12);
     expect(l.cp).toBe(-34);

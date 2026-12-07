@@ -63,15 +63,21 @@ export function useOnlineGame(gameId: string | null) {
     socket.on('disconnect', () => setConnected(false));
     socket.on('game:start', (p: SnapshotPayload) => setState(fromSnapshot(p)));
     socket.on('game:state', (p: SnapshotPayload) => setState(fromSnapshot(p)));
-    socket.on('game:move', ({ fen, pgn, move }: { fen: string; pgn: string; move: { from: string; to: string } }) => {
-      setState((s) => (s ? { ...s, fen, pgn, lastMove: move } : s));
-    });
+    socket.on(
+      'game:move',
+      ({ fen, pgn, move }: { fen: string; pgn: string; move: { from: string; to: string } }) => {
+        setState((s) => (s ? { ...s, fen, pgn, lastMove: move } : s));
+      },
+    );
     socket.on('clock', (clock: { white: number; black: number }) => {
       setState((s) => (s ? { ...s, clock } : s));
     });
-    socket.on('game:end', ({ result, termination, pgn }: { result: string; termination: string; pgn: string }) => {
-      setState((s) => (s ? { ...s, result, termination, pgn } : s));
-    });
+    socket.on(
+      'game:end',
+      ({ result, termination, pgn }: { result: string; termination: string; pgn: string }) => {
+        setState((s) => (s ? { ...s, result, termination, pgn } : s));
+      },
+    );
     socket.on('draw:offered', ({ by }: { by: string }) => setDrawOffered(by));
     socket.on('game:error', ({ error }: { error: string }) => {
       setState((s) => s ?? { ...EMPTY_STATE, id: gameId, termination: error });
@@ -104,7 +110,16 @@ export function useOnlineGame(gameId: string | null) {
     setDrawOffered(null);
   }, [gameId, send]);
 
-  return { state, connected, drawOffered, socket: socketRef.current, move, resign, offerDraw, acceptDraw };
+  return {
+    state,
+    connected,
+    drawOffered,
+    socket: socketRef.current,
+    move,
+    resign,
+    offerDraw,
+    acceptDraw,
+  };
 }
 
 const EMPTY_STATE: OnlineState = {

@@ -59,7 +59,10 @@ export function setupRealtime(server: HttpServer, authFromCookie: AuthFn) {
             lastTick: 0,
           },
         ],
-        timeControl: { base: (payload.minutes ?? 5) * 60_000, increment: (payload.increment ?? 0) * 1000 },
+        timeControl: {
+          base: (payload.minutes ?? 5) * 60_000,
+          increment: (payload.increment ?? 0) * 1000,
+        },
         started: false,
         result: null,
         termination: null,
@@ -112,7 +115,17 @@ export function setupRealtime(server: HttpServer, authFromCookie: AuthFn) {
 
     socket.on(
       'move',
-      ({ id, from, to, promotion }: { id: string; from: string; to: string; promotion?: string }) => {
+      ({
+        id,
+        from,
+        to,
+        promotion,
+      }: {
+        id: string;
+        from: string;
+        to: string;
+        promotion?: string;
+      }) => {
         const game = games.get(id);
         if (!game || !game.started || game.result) return;
         const player = game.players.find((p) => p.socketId === socket.id);
@@ -181,17 +194,28 @@ function startTimer(io: Server, game: LiveGame) {
     const player = game.players.find((p) => p.color === turn);
     if (!player) return;
     const now = Date.now();
-    if (player.lastTick > 0) player.timeLeft = Math.max(0, player.timeLeft - (now - player.lastTick));
+    if (player.lastTick > 0)
+      player.timeLeft = Math.max(0, player.timeLeft - (now - player.lastTick));
     player.lastTick = now;
     if (player.timeLeft === 0) {
       finish(io, game, turn === 'w' ? '0-1' : '1-0', 'timeout');
     } else {
-      io.to(game.id).emit('clock', { white: game.players[0].timeLeft, black: game.players[1].timeLeft });
+      io.to(game.id).emit('clock', {
+        white: game.players[0].timeLeft,
+        black: game.players[1].timeLeft,
+      });
     }
   }, 500);
 }
 
-function applyMove(io: Server, game: LiveGame, player: Player, from: string, to: string, promotion?: string) {
+function applyMove(
+  io: Server,
+  game: LiveGame,
+  player: Player,
+  from: string,
+  to: string,
+  promotion?: string,
+) {
   let move;
   try {
     move = game.chess.move({ from, to, promotion });
@@ -244,7 +268,9 @@ function finish(io: Server, game: LiveGame, result: string, termination: string)
     if (white && black) {
       const whiteScore = result === '1-0' ? 1 : result === '0-1' ? 0 : 0.5;
       const newWhite = updateRating(white.rating, [{ opponent: black.rating, score: whiteScore }]);
-      const newBlack = updateRating(black.rating, [{ opponent: white.rating, score: 1 - whiteScore }]);
+      const newBlack = updateRating(black.rating, [
+        { opponent: white.rating, score: 1 - whiteScore },
+      ]);
       white.rating = newWhite;
       black.rating = newBlack;
     }
@@ -262,7 +288,7 @@ function pairPlayers(
   const base = a.minutes * 60_000;
   const timeControl = { base, increment: a.increment * 1000 };
   const nameOf = (s: Socket) =>
-    ((s.data.user as { username?: string } | undefined)?.username ?? `guest-${s.id.slice(0, 5)}`);
+    (s.data.user as { username?: string } | undefined)?.username ?? `guest-${s.id.slice(0, 5)}`;
   const game: LiveGame = {
     id,
     chess: new Chess(),

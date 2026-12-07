@@ -12,7 +12,14 @@ export default function LessonPage() {
   const [status, setStatus] = useState<'playing' | 'correct'>('playing');
 
   if (!lesson) {
-    return <p className="p-8 text-content-muted">Lesson not found. <Link className="text-accent" to="/learn">Back</Link></p>;
+    return (
+      <p className="p-8 text-content-muted">
+        Lesson not found.{' '}
+        <Link className="text-accent" to="/learn">
+          Back
+        </Link>
+      </p>
+    );
   }
 
   const step = lesson.steps[stepIndex];
@@ -64,7 +71,15 @@ function LessonRunner({
     <div className="mx-auto flex max-w-4xl flex-col gap-4 px-2 py-4 sm:flex-row">
       <div className="flex-1">
         <Board
-          fen={status === 'correct' ? (() => { const c = new Chess(fen); c.move(required); return c.fen(); })() : fen}
+          fen={
+            status === 'correct'
+              ? (() => {
+                  const c = new Chess(fen);
+                  c.move(required);
+                  return c.fen();
+                })()
+              : fen
+          }
           movable={status === 'playing' ? chess.turn() : null}
           onMove={(from, to, promo) => {
             const trial = new Chess(fen);
@@ -75,7 +90,9 @@ function LessonRunner({
               setNotice('');
               return true;
             }
-            setNotice(`Not quite — ${required[0] === 'O' ? 'castling' : 'that piece'} is not right here.`);
+            setNotice(
+              `Not quite — ${required[0] === 'O' ? 'castling' : 'that piece'} is not right here.`,
+            );
             return false;
           }}
           lastMove={null}

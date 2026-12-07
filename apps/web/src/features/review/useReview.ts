@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { Chess } from 'chess.js';
 import { evaluatePositions } from '@/lib/review/analyze';
 import { accuracy, classifyMove, type MoveClass } from '@/lib/review/classify';
+import { givesMaterial, inBook, loadBook } from '@/lib/review/hints';
 
 export interface ReviewedMove {
   index: number;
@@ -45,6 +46,7 @@ export function useReview() {
       return;
     }
 
+    const book = await loadBook();
     const moves: ReviewedMove[] = history.map((m, i) => {
       const turn = m.color;
       // eval before / after from the mover's perspective
@@ -52,6 +54,7 @@ export function useReview() {
       const cpAfter = turn === 'w' ? evals[i + 1].cp : -evals[i + 1].cp;
       const isBest = evals[i].bestMove === `${m.from}${m.to}${m.promotion ?? ''}`;
       const loss = Math.max(0, cpBefore - cpAfter);
+      const sacrifice = givesMaterial(new Chess(m.after), m);
       return {
         index: i,
         san: m.san,
@@ -61,7 +64,16 @@ export function useReview() {
         cpBefore,
         cpAfter,
         loss,
-        cls: classifyMove(cpBefore, cpAfter, isBest, false),
+        cls: classifyMove(
+          cpBefore,
+          cpAfter,
+          isBest,
+          inBook(
+            book,
+            history.slice(0, i + 1).map((h) => h.san),
+          ),
+          sacrifice,
+        ),
       };
     });
 

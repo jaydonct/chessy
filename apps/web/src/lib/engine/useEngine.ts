@@ -66,7 +66,8 @@ export function useEngine() {
           if (!parsed) return;
           setDepth(parsed.depth);
           setLines((prev) => {
-            if (prev.some((l) => l.multipv === parsed.multipv && l.depth > parsed.depth)) return prev;
+            if (prev.some((l) => l.multipv === parsed.multipv && l.depth > parsed.depth))
+              return prev;
             const next = prev.filter((l) => l.multipv !== parsed.multipv);
             next.push(parsed);
             next.sort((a, b) => a.multipv - b.multipv);
@@ -141,4 +142,3 @@ export function useEngine() {
 }
 
 export type EngineApi = ReturnType<typeof useEngine>;
-

@@ -38,7 +38,11 @@ export default function ReviewPage() {
     void run(pgn, 12);
   };
 
-  const shownFen = review ? (ply === null ? (review.fens[0] ?? null) : (review.moves[ply]?.fenAfter ?? review.fens[0])) : null;
+  const shownFen = review
+    ? ply === null
+      ? (review.fens[0] ?? null)
+      : (review.moves[ply]?.fenAfter ?? review.fens[0])
+    : null;
   const graphPoints = review
     ? [{ ply: 0, cp: 0 }, ...review.moves.map((m) => ({ ply: m.index + 1, cp: m.cpAfter }))]
     : [];

@@ -77,7 +77,9 @@ export default function LobbyPage() {
           <Button
             variant="secondary"
             disabled={!socket}
-            onClick={() => socket?.emit('game:create', { minutes: preset.minutes, increment: preset.increment })}
+            onClick={() =>
+              socket?.emit('game:create', { minutes: preset.minutes, increment: preset.increment })
+            }
           >
             Create a challenge link
           </Button>

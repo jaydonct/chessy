@@ -117,7 +117,11 @@ export function GameView({
       </div>
 
       <div className="flex w-full flex-col gap-3 sm:w-72">
-        <MoveList history={state.history} current={viewIndex ?? state.history.length - 1} onSelect={goTo} />
+        <MoveList
+          history={state.history}
+          current={viewIndex ?? state.history.length - 1}
+          onSelect={goTo}
+        />
         {viewingHistory && <Button onClick={() => goTo(null)}>Back to live</Button>}
         {result ? (
           <div className="rounded-xl border border-line bg-surface-2 p-4 text-center">
@@ -160,4 +164,3 @@ export function GameView({
     </div>
   );
 }
-

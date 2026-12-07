@@ -10,7 +10,14 @@ export default function PlayLocal() {
   const [preset, setPreset] = useState<(typeof PRESETS)[number]>('blitz-5+0');
   const [seed, setSeed] = useState(0);
 
-  return <LocalGame key={`${preset}-${seed}`} preset={preset} onRestart={() => setSeed((s) => s + 1)} onPreset={setPreset} />;
+  return (
+    <LocalGame
+      key={`${preset}-${seed}`}
+      preset={preset}
+      onRestart={() => setSeed((s) => s + 1)}
+      onPreset={setPreset}
+    />
+  );
 }
 
 function LocalGame({

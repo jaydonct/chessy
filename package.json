@@ -1,6 +1,7 @@
 {
   "name": "chessarena",
   "private": true,
+  "type": "module",
   "version": "0.1.0",
   "workspaces": [
     "apps/*",
@@ -9,11 +10,28 @@
   "scripts": {
     "dev": "npm run dev -w @chessarena/web",
     "build": "npm run build -w @chessarena/web",
-    "lint": "npm run lint -w @chessarena/web",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "prepare": "husky",
     "typecheck": "npm run typecheck -w @chessarena/web",
     "test": "npm run test -w @chessarena/web",
     "dev:server": "npm run dev -w @chessarena/server",
     "start:server": "npm run start -w @chessarena/server",
-    "typecheck:server": "npm --workspace @chessarena/server exec tsc --noEmit"
+    "typecheck:server": "npm run typecheck -w @chessarena/server"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
+    "typescript-eslint": "^8.74.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,json,css,md}": "prettier --write",
+    "*.{ts,tsx}": "eslint --fix"
   }
 }

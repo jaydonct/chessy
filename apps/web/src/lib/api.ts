@@ -16,7 +16,9 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const body: unknown = await res.json().catch(() => null);
   if (!res.ok) {
     const message =
-      body && typeof body === 'object' && 'error' in body ? String((body as { error: unknown }).error) : 'Request failed';
+      body && typeof body === 'object' && 'error' in body
+        ? String((body as { error: unknown }).error)
+        : 'Request failed';
     throw new Error(message);
   }
   return body as T;

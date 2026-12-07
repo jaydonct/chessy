@@ -67,9 +67,10 @@ export function useGame({ timeControl = null, startFen }: UseGameOptions = {}) {
     w: timeControl?.base ?? 0,
     b: timeControl?.base ?? 0,
   }));
-  const [customEnd, setCustomEnd] = useState<{ result: GameResult; termination: Termination } | null>(
-    null,
-  );
+  const [customEnd, setCustomEnd] = useState<{
+    result: GameResult;
+    termination: Termination;
+  } | null>(null);
 
   // Start white's clock when a timed game begins and after each move.
   useEffect(() => {
@@ -118,12 +119,9 @@ export function useGame({ timeControl = null, startFen }: UseGameOptions = {}) {
     [state.result, customEnd],
   );
 
-  const resign = useCallback(
-    (color: Color) => {
-      setCustomEnd({ result: color === 'w' ? '0-1' : '1-0', termination: 'resignation' });
-    },
-    [],
-  );
+  const resign = useCallback((color: Color) => {
+    setCustomEnd({ result: color === 'w' ? '0-1' : '1-0', termination: 'resignation' });
+  }, []);
 
   const draw = useCallback(() => {
     setCustomEnd({ result: '1/2-1/2', termination: 'agreement' });
@@ -160,4 +158,3 @@ export function useGame({ timeControl = null, startFen }: UseGameOptions = {}) {
 }
 
 export type GameApi = ReturnType<typeof useGame>;
-
