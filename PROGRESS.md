@@ -13,3 +13,4 @@ One line per finished item. Work order lives in `REST_OF_WORK.md`.
 Next: Board premoves.
 
 - A: Board premoves. Board takes premoveColor; queued premoves show a hatched square, auto-play on your turn, drop if illegal (promotion defaults to queen). Wired in OnlineGamePage. Not enabled for local/computer games.
+- Fix: piece SVGs moved from root public/pieces to pps/web/public/pieces - they 404'd (SPA fallback served HTML), so boards rendered with no pieces.
