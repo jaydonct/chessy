@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Chess } from 'chess.js';
 import { Board } from '@/features/board/Board';
 
@@ -79,7 +80,20 @@ export default function OpeningsPage() {
             </h2>
             <p className="mb-2 font-mono text-xs text-content-muted">{selected.pgn}</p>
             <div className="max-w-md">
-              <Board fen={fens[ply]} movable={null} />
+              <Board
+                fen={fens[ply]}
+                movable={ply < fens.length - 1 ? (ply % 2 === 0 ? 'w' : 'b') : null}
+                onMove={(from, to) => {
+                  // Any move that continues the line advances the explorer.
+                  const next = fens[ply + 1];
+                  if (!next) return false;
+                  const chess = new Chess(fens[ply]);
+                  if (!chess.move({ from, to, promotion: 'q' })) return false;
+                  if (chess.fen() !== next) return false;
+                  setPly((p) => p + 1);
+                  return true;
+                }}
+              />
             </div>
             <div className="mt-2 flex gap-2">
               <button
@@ -96,6 +110,12 @@ export default function OpeningsPage() {
               >
                 Next →
               </button>
+              <Link
+                to={`/play/computer?fen=${encodeURIComponent(fens[ply])}`}
+                className="rounded bg-surface-3 px-2 py-1 text-xs text-accent hover:bg-line"
+              >
+                Play this line vs computer
+              </Link>
             </div>
           </>
         ) : (
