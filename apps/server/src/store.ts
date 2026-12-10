@@ -29,16 +29,26 @@ export interface GameRecord {
 interface Db {
   users: UserRecord[];
   games: GameRecord[];
+  reports: ReportRecord[];
+}
+
+export interface ReportRecord {
+  id: string;
+  by: string;
+  against: string;
+  reason: string;
+  createdAt: string;
 }
 
 const DB_PATH = process.env.CHESSARENA_DB ?? 'data/db.json';
 
 function load(): Db {
-  if (!existsSync(DB_PATH)) return { users: [], games: [] };
+  if (!existsSync(DB_PATH)) return { users: [], games: [], reports: [] };
   try {
-    return JSON.parse(readFileSync(DB_PATH, 'utf8')) as Db;
+    const parsed = JSON.parse(readFileSync(DB_PATH, 'utf8')) as Partial<Db>;
+    return { users: parsed.users ?? [], games: parsed.games ?? [], reports: parsed.reports ?? [] };
   } catch {
-    return { users: [], games: [] };
+    return { users: [], games: [], reports: [] };
   }
 }
 

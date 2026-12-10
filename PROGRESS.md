@@ -32,3 +32,4 @@ Next: Board premoves.
 - A: Openings explorer accepts moves that follow the line (click to step) and offers 'Play this line vs computer'.
 - A: Player cards: clock shows an initials avatar + optional rating; online game uses it for both sides.
 - A: Sidebar user card (initials avatar, username, rating) linking to the profile.
+- A: Player reports: POST /api/reports (stored in db.reports, validated), Report button on profiles.

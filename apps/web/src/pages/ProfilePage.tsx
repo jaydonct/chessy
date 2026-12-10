@@ -42,6 +42,22 @@ export default function ProfilePage() {
     await refreshMe();
   };
 
+  const [notice, setNotice] = useState('');
+
+  const report = async () => {
+    const reason = window.prompt(`Report ${username} — reason?`);
+    if (!reason) return;
+    try {
+      await api('/api/reports', {
+        method: 'POST',
+        body: JSON.stringify({ against: username, reason }),
+      });
+      setNotice('Report sent. Thank you.');
+    } catch {
+      setNotice('Could not send the report.');
+    }
+  };
+
   if (error) return <p className="p-8 text-content-muted">{error}</p>;
   if (!profile) return <p className="p-8 text-content-muted">Loading…</p>;
 
@@ -53,14 +69,16 @@ export default function ProfilePage() {
         {new Date(profile.createdAt).toLocaleDateString()}
       </p>
       {me && !isMe && (
-        <Button
-          variant={isFriend ? 'secondary' : 'primary'}
-          className="mt-3"
-          onClick={toggleFriend}
-        >
-          {isFriend ? 'Remove friend' : 'Add friend'}
-        </Button>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <Button variant={isFriend ? 'secondary' : 'primary'} onClick={toggleFriend}>
+            {isFriend ? 'Remove friend' : 'Add friend'}
+          </Button>
+          <Button variant="ghost" onClick={report}>
+            Report
+          </Button>
+        </div>
       )}
+      {notice && <p className="mt-2 text-xs text-content-muted">{notice}</p>}
 
       <h2 className="mb-2 mt-6 font-semibold">Friends</h2>
       {(me?.friends ?? []).length === 0 ? (

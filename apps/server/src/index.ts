@@ -1,5 +1,6 @@
 import express from 'express';
 import { existsSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import cookieParser from 'cookie-parser';
@@ -164,6 +165,29 @@ app.get('/api/games/:id', (req, res) => {
   const game = db.games.find((g) => g.id === req.params.id);
   if (!game) return res.status(404).json({ error: 'Game not found' });
   res.json(game);
+});
+
+// Reports are write-only for users; stored for the operator to review.
+app.post('/api/reports', (req, res) => {
+  const claims = authFromCookie(req);
+  if (!claims) return res.status(401).json({ error: 'Not logged in' });
+  const against = String((req.body as { against?: unknown }).against ?? '').trim();
+  const reason = String((req.body as { reason?: unknown }).reason ?? '')
+    .trim()
+    .slice(0, 500);
+  const target = findUserByName(against);
+  if (!target) return res.status(404).json({ error: 'User not found' });
+  if (target.id === claims.id) return res.status(400).json({ error: 'That is you' });
+  if (!reason) return res.status(400).json({ error: 'A reason is required' });
+  db.reports.push({
+    id: randomBytes(8).toString('hex'),
+    by: claims.username,
+    against: target.username,
+    reason,
+    createdAt: new Date().toISOString(),
+  });
+  persist();
+  res.json({ ok: true });
 });
 
 // Serve the built web app when it exists next to the server (Docker/production).
