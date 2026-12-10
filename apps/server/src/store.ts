@@ -9,6 +9,7 @@ export interface UserRecord {
   passwordHash: string;
   rating: GlickoPlayer;
   createdAt: string;
+  friends?: string[];
 }
 
 export interface GameRecord {

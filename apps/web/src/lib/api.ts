@@ -5,6 +5,7 @@ export interface ApiUser {
   username: string;
   rating: { rating: number; rd: number; vol: number };
   createdAt: string;
+  friends?: string[];
 }
 
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {

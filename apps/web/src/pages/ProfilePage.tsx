@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { api, type ApiUser } from '@/lib/api';
+import { useAuthStore } from '@/store/auth';
+import { Button } from '@/components/ui/Button';
 
 interface GameRow {
   id: string;
@@ -19,6 +21,8 @@ export default function ProfilePage() {
   const { username } = useParams();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [error, setError] = useState('');
+  const me = useAuthStore((s) => s.user);
+  const refreshMe = useAuthStore((s) => s.refresh);
 
   useEffect(() => {
     if (!username) return;
@@ -26,6 +30,17 @@ export default function ProfilePage() {
       .then(setProfile)
       .catch(() => setError('Profile not found (or the API server is offline).'));
   }, [username]);
+
+  const isFriend = Boolean(me?.friends?.some((f) => f.toLowerCase() === username?.toLowerCase()));
+  const isMe = me?.username.toLowerCase() === username?.toLowerCase();
+
+  const toggleFriend = async () => {
+    if (!username) return;
+    await api(`/api/friends/${encodeURIComponent(username)}`, {
+      method: isFriend ? 'DELETE' : 'POST',
+    });
+    await refreshMe();
+  };
 
   if (error) return <p className="p-8 text-content-muted">{error}</p>;
   if (!profile) return <p className="p-8 text-content-muted">Loading…</p>;
@@ -37,6 +52,32 @@ export default function ProfilePage() {
         Rating <span className="font-mono text-content">{profile.rating.rating}</span> · Joined{' '}
         {new Date(profile.createdAt).toLocaleDateString()}
       </p>
+      {me && !isMe && (
+        <Button
+          variant={isFriend ? 'secondary' : 'primary'}
+          className="mt-3"
+          onClick={toggleFriend}
+        >
+          {isFriend ? 'Remove friend' : 'Add friend'}
+        </Button>
+      )}
+
+      <h2 className="mb-2 mt-6 font-semibold">Friends</h2>
+      {(me?.friends ?? []).length === 0 ? (
+        <p className="text-sm text-content-muted">No friends yet.</p>
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          {(me?.friends ?? []).map((f) => (
+            <Link
+              key={f}
+              to={`/profile/${f}`}
+              className="rounded-lg bg-surface-3 px-2 py-1 text-sm hover:text-accent"
+            >
+              {f}
+            </Link>
+          ))}
+        </div>
+      )}
 
       <h2 className="mb-2 mt-6 font-semibold">Recent games</h2>
       {profile.games.length === 0 ? (

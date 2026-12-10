@@ -55,8 +55,20 @@ const credentials = z.object({
   password: z.string().min(8).max(72),
 });
 
-function publicUser(u: { id: string; username: string; rating: unknown; createdAt: string }) {
-  return { id: u.id, username: u.username, rating: u.rating, createdAt: u.createdAt };
+function publicUser(u: {
+  id: string;
+  username: string;
+  rating: unknown;
+  createdAt: string;
+  friends?: string[];
+}) {
+  return {
+    id: u.id,
+    username: u.username,
+    rating: u.rating,
+    createdAt: u.createdAt,
+    friends: u.friends ?? [],
+  };
 }
 
 function authFromCookie(req: express.Request): { id: string; username: string } | null {
@@ -121,6 +133,31 @@ app.get('/api/users/:username', (req, res) => {
     .slice(-30)
     .reverse();
   res.json({ ...publicUser(user), games });
+});
+
+// Friends: a flat list of usernames on each side, no request/accept flow.
+app.post('/api/friends/:username', (req, res) => {
+  const claims = authFromCookie(req);
+  if (!claims) return res.status(401).json({ error: 'Not logged in' });
+  const me = findUserById(claims.id);
+  const other = findUserByName(req.params.username);
+  if (!me || !other) return res.status(404).json({ error: 'User not found' });
+  if (other.id === me.id) return res.status(400).json({ error: 'That is you' });
+  me.friends = [...new Set([...(me.friends ?? []), other.username])];
+  persist();
+  res.json({ friends: me.friends });
+});
+
+app.delete('/api/friends/:username', (req, res) => {
+  const claims = authFromCookie(req);
+  if (!claims) return res.status(401).json({ error: 'Not logged in' });
+  const me = findUserById(claims.id);
+  if (!me) return res.status(401).json({ error: 'Not logged in' });
+  me.friends = (me.friends ?? []).filter(
+    (name) => name.toLowerCase() !== req.params.username.toLowerCase(),
+  );
+  persist();
+  res.json({ friends: me.friends });
 });
 
 app.get('/api/games/:id', (req, res) => {

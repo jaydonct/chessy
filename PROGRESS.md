@@ -25,3 +25,4 @@ Next: Board premoves.
 - A: Online game shows captured pieces + material diff for both sides (history rebuilt from the server PGN).
 - A: /review/:id loads the saved PGN from /api/games/:id; finished online games link straight to review.
 - A: Online game shows the move list (read-only) beside the board.
+- A: Friends: POST/DELETE /api/friends/:username, friends list on the profile, add/remove button when logged in.
