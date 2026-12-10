@@ -37,3 +37,30 @@ export const PUZZLE_THEMES = [
   'opening',
   'middlegame',
 ];
+
+export interface PuzzleRushStats {
+  puzzleRating: number;
+  rd: number;
+  vol: number;
+  bestRush: number;
+  bestStreak: number;
+  currentStreak: number;
+}
+
+const STATS_KEY = 'chessarena-puzzle-stats';
+
+export function loadPuzzleStats(): PuzzleRushStats {
+  const raw = localStorage.getItem(STATS_KEY);
+  if (raw) {
+    try {
+      return JSON.parse(raw) as PuzzleRushStats;
+    } catch {
+      /* fall through to defaults */
+    }
+  }
+  return { puzzleRating: 1500, rd: 200, vol: 0.06, bestRush: 0, bestStreak: 0, currentStreak: 0 };
+}
+
+export function savePuzzleStats(s: PuzzleRushStats) {
+  localStorage.setItem(STATS_KEY, JSON.stringify(s));
+}

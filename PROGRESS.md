@@ -18,3 +18,4 @@ Next: Board premoves.
 - A: User-drawn arrows: right-click drag draws a yellow arrow, right-click without drag keeps the red square mark, same arrow again to erase.
 - A: Board-size slider in Settings (60-120%), applied via maxWidth on the board frame.
 - A: Move-animation setting (off/fast/normal/slow) with piece slide between squares.
+- A: Puzzle Rush (3 min, combo scoring) + Streak mode + persistent puzzle rating (Glicko-2) and best-run stats in localStorage.
