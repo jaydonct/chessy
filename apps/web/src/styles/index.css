@@ -111,3 +111,38 @@ h2 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Smooth transitions for UI elements */
+.transition-smooth {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 0.2s;
+}
+
+.transition-slow {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 0.3s;
+}
+
+.transition-fast {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 0.1s;
+}
+
+/* GSAP-like hover effects */
+.hover-lift:hover {
+  transform: translateY(-2px);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hover-zoom:hover {
+  transform: scale(1.03);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}

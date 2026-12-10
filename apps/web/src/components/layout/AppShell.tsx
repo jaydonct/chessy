@@ -22,13 +22,16 @@ export function AppShell() {
   return (
     <div className="flex min-h-full flex-col md:flex-row">
       <aside className="hidden w-56 shrink-0 flex-col gap-1 border-r border-line bg-surface-2 p-3 md:flex">
-        <NavLink to="/" className="mb-4 px-3 py-2 text-lg font-bold text-content">
+        <NavLink
+          to="/"
+          className="mb-4 px-3 py-2 text-lg font-bold text-content transition-smooth hover-lift"
+        >
           {brand.name}
         </NavLink>
         {user && (
           <Link
             to={`/profile/${user.username}`}
-            className="mb-3 flex items-center gap-2 rounded-lg bg-surface-3/60 px-2 py-2 hover:bg-surface-3"
+            className="mb-3 flex items-center gap-2 rounded-lg bg-surface-3/60 px-2 py-2 hover:bg-surface-3 transition-smooth hover-lift"
           >
             <span
               aria-hidden
@@ -51,7 +54,7 @@ export function AppShell() {
             key={l.to}
             to={l.to}
             className={({ isActive }) =>
-              `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+              `rounded-lg px-3 py-2 text-sm font-medium transition-smooth hover-lift ${
                 isActive ? 'bg-surface-3 text-content' : 'text-content-muted hover:text-content'
               }`
             }
@@ -63,7 +66,7 @@ export function AppShell() {
           {user ? (
             <>
               <button
-                onClick={() => void logout()}
+                onClick={async () => await logout()}
                 className="rounded-lg px-3 py-2 text-left text-sm font-medium text-content-muted hover:text-content"
               >
                 Log out

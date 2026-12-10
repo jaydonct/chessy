@@ -7,7 +7,15 @@ import cookieParser from 'cookie-parser';
 import jwt from 'jsonwebtoken';
 import { createServer } from 'node:http';
 import { z } from 'zod';
-import { createUser, db, findUserById, findUserByName, persist, verifyPassword } from './store.ts';
+import {
+  createUser,
+  createGuest,
+  db,
+  findUserById,
+  findUserByName,
+  persist,
+  verifyPassword,
+} from './store.ts';
 import { setupRealtime } from './realtime.ts';
 
 const PORT = Number(process.env.PORT ?? 3001);
@@ -108,6 +116,35 @@ app.post('/api/auth/login', rateLimit, (req, res) => {
 app.post('/api/auth/logout', (_req, res) => {
   res.clearCookie('token');
   res.json({ ok: true });
+});
+
+/**
+ * Accountless identity: creates or reuses a passwordless profile and issues the
+ * cookie. Re-sending the same name from the same browser renames the profile.
+ */
+app.post('/api/guest', rateLimit, (req, res) => {
+  const raw = String((req.body as { username?: unknown }).username ?? '').trim();
+  const name = raw.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 20) || 'Guest';
+
+  const claims = authFromCookie(req);
+  const mine = claims ? findUserById(claims.id) : null;
+  if (mine) {
+    // Rename, unless another player already holds the name.
+    const taken = findUserByName(name);
+    if (taken && taken.id !== mine.id) return res.status(409).json({ error: 'Name taken' });
+    mine.username = name;
+    persist();
+    const token = jwt.sign({ id: mine.id, username: mine.username }, SECRET, { expiresIn: '365d' });
+    res.cookie('token', token, { httpOnly: true, sameSite: 'lax', maxAge: 365 * 24 * 3600 * 1000 });
+    return res.json(publicUser(mine));
+  }
+
+  // New browser: reuse a name-matching passwordless profile, else create one.
+  const existing = findUserByName(name);
+  const user = existing ?? createGuest(name);
+  const token = jwt.sign({ id: user.id, username: user.username }, SECRET, { expiresIn: '365d' });
+  res.cookie('token', token, { httpOnly: true, sameSite: 'lax', maxAge: 365 * 24 * 3600 * 1000 });
+  res.json(publicUser(user));
 });
 
 app.get('/api/me', (req, res) => {

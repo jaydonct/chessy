@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { Landing } from '@/pages/Landing';
+import { useSmoothScroll } from '@/lib/ui/useSmoothScroll';
 
 const PlayHub = lazy(() => import('@/pages/PlayHub'));
 const PlayComputer = lazy(() => import('@/pages/PlayComputer'));
@@ -20,6 +21,7 @@ const ProfilePage = lazy(() => import('@/pages/ProfilePage'));
 const LoginPage = lazy(() => import('@/pages/LoginPage'));
 
 export function App() {
+  useSmoothScroll();
   return (
     <Suspense fallback={<div className="p-8 text-content-muted">Loading…</div>}>
       <Routes>
