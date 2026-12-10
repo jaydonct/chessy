@@ -36,8 +36,8 @@ All five are done (verified: lint, both typechecks, 33 tests, build):
 
 ## P1 - simplified or absent features
 
-- Board: no premoves; no user-drawn arrows (right-click marks squares); no animation-speed
-  setting; no board-size slider.
+- Board: premoves done; user-drawn arrows done (right-click drag); animation-speed
+  setting done; board-size slider done.
 - Engine: the lite Stockfish build (~1.8 MB wasm) ships in `public/stockfish/`. Fine for
   levels 1-8, but level 8 is not ~2800 Elo. Swap in the full build for real strength.
 - Review: `isSacrifice` and book detection are now wired in `useReview.ts` via
