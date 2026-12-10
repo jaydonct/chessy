@@ -115,6 +115,12 @@ function LessonRunner({
         ) : (
           notice && <p className="text-xs text-red-400">{notice}</p>
         )}
+        <Link
+          to={`/play/computer?fen=${encodeURIComponent(fen)}`}
+          className="mt-4 inline-block text-sm text-accent underline"
+        >
+          Practice this position vs the computer
+        </Link>
       </div>
     </div>
   );

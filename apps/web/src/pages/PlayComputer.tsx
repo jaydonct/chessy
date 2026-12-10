@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { GameView } from '@/features/play/GameView';
 import { useGame } from '@/features/play/useGame';
 import { useEngine } from '@/lib/engine/useEngine';
@@ -8,15 +9,18 @@ import { Button } from '@/components/ui/Button';
 const LEVELS = [1, 2, 3, 4, 5, 6, 7, 8];
 
 export default function PlayComputer() {
+  const [params] = useSearchParams();
+  const startFen = params.get('fen') ?? undefined;
   const [level, setLevel] = useState(3);
   const [humanColor, setHumanColor] = useState<Color>('w');
   const [seed, setSeed] = useState(0);
 
   return (
     <ComputerGame
-      key={`${level}-${humanColor}-${seed}`}
+      key={`${level}-${humanColor}-${seed}-${startFen ?? ''}`}
       level={level}
       humanColor={humanColor}
+      startFen={startFen}
       onRestart={() => setSeed((s) => s + 1)}
       onLevel={setLevel}
       onColorFlag={() => setHumanColor((c) => (c === 'w' ? 'b' : 'w'))}
@@ -27,17 +31,19 @@ export default function PlayComputer() {
 function ComputerGame({
   level,
   humanColor,
+  startFen,
   onRestart,
   onLevel,
   onColorFlag,
 }: {
   level: number;
   humanColor: Color;
+  startFen?: string;
   onRestart: () => void;
   onLevel: (l: number) => void;
   onColorFlag: () => void;
 }) {
-  const game = useGame({ timeControl: null });
+  const game = useGame({ timeControl: null, startFen });
   const { bestMove } = useEngine();
   const { state, result, makeMove } = game;
   const thinking = useRef(false);
