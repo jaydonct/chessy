@@ -30,3 +30,4 @@ Next: Board premoves.
 - A: PWA: manifest.webmanifest, custom sw.js (app shell cache-first, API network-only), favicon.svg (the referenced icon was missing), SW registered in prod only.
 - A: Chess960 variant for Pass & Play: @shared/chess960 random960Fen (bishops opposite colours, king between rooks), variant toggle on PlayLocal. 2 tests.
 - A: Openings explorer accepts moves that follow the line (click to step) and offers 'Play this line vs computer'.
+- A: Player cards: clock shows an initials avatar + optional rating; online game uses it for both sides.

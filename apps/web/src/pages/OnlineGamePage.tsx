@@ -5,11 +5,11 @@ import { Board } from '@/features/board/Board';
 import { Button } from '@/components/ui/Button';
 import { CapturedPieces } from '@/features/play/CapturedPieces';
 import { MoveList } from '@/features/play/MoveList';
+import { Clock } from '@/features/play/Clock';
 import type { HistoryEntry } from '@/lib/chess/game';
 import { useOnlineGame } from '@/features/online/useOnlineGame';
 import { GameChat } from '@/features/online/GameChat';
 import { useAuthStore } from '@/store/auth';
-import { formatClock } from '@/lib/clock/clock';
 import type { Square } from '@/lib/chess/game';
 
 export default function OnlineGamePage() {
@@ -61,11 +61,15 @@ export default function OnlineGamePage() {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-2 py-4 sm:flex-row">
       <div className="flex flex-1 flex-col gap-2">
-        <div className="flex justify-between rounded-lg bg-surface-2 px-3 py-2 font-mono">
-          <span className="font-sans text-sm">{topName}</span>
-          <span>{formatClock(topColor === 'w' ? state.clock.white : state.clock.black)}</span>
+        <div className="flex flex-col gap-1">
+          <Clock
+            color={topColor}
+            ms={topColor === 'w' ? state.clock.white : state.clock.black}
+            active={!state.result && turn === topColor}
+            label={topName}
+          />
+          <CapturedPieces history={history} by={topColor} />
         </div>
-        <CapturedPieces history={history} by={topColor} />
         <Board
           fen={state.fen}
           orientation={myColor}
@@ -77,10 +81,14 @@ export default function OnlineGamePage() {
           }}
           lastMove={state.lastMove as { from: Square; to: Square } | null}
         />
-        <CapturedPieces history={history} by={myColor} />
-        <div className="flex justify-between rounded-lg bg-surface-2 px-3 py-2 font-mono">
-          <span className="font-sans text-sm">{bottomName}</span>
-          <span>{formatClock(myColor === 'w' ? state.clock.white : state.clock.black)}</span>
+        <div className="flex flex-col gap-1">
+          <Clock
+            color={myColor}
+            ms={myColor === 'w' ? state.clock.white : state.clock.black}
+            active={!state.result && turn === myColor}
+            label={bottomName}
+          />
+          <CapturedPieces history={history} by={myColor} />
         </div>
       </div>
       <div className="w-full sm:w-72">
