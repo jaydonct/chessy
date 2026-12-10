@@ -1,6 +1,10 @@
 import { useParams, Link } from 'react-router-dom';
+import { useMemo } from 'react';
+import { Chess } from 'chess.js';
 import { Board } from '@/features/board/Board';
 import { Button } from '@/components/ui/Button';
+import { CapturedPieces } from '@/features/play/CapturedPieces';
+import type { HistoryEntry } from '@/lib/chess/game';
 import { useOnlineGame } from '@/features/online/useOnlineGame';
 import { GameChat } from '@/features/online/GameChat';
 import { useAuthStore } from '@/store/auth';
@@ -12,6 +16,24 @@ export default function OnlineGamePage() {
   const online = useOnlineGame(id ?? null);
   const { state } = online;
   const me = useAuthStore((s) => s.user?.username ?? '');
+
+  const history = useMemo(() => {
+    try {
+      return new Chess(state?.pgn || undefined).history({ verbose: true }).map((m) => ({
+        san: m.san,
+        uci: `${m.from}${m.to}${m.promotion ?? ''}`,
+        from: m.from,
+        to: m.to,
+        piece: m.piece,
+        color: m.color,
+        captured: m.captured,
+        promotion: m.promotion,
+        fen: m.after,
+      })) as HistoryEntry[];
+    } catch {
+      return [] as HistoryEntry[];
+    }
+  }, [state?.pgn]);
 
   if (!state) {
     return <p className="p-8 text-content-muted">Connecting to game…</p>;
@@ -42,6 +64,7 @@ export default function OnlineGamePage() {
           <span className="font-sans text-sm">{topName}</span>
           <span>{formatClock(topColor === 'w' ? state.clock.white : state.clock.black)}</span>
         </div>
+        <CapturedPieces history={history} by={topColor} />
         <Board
           fen={state.fen}
           orientation={myColor}
@@ -53,6 +76,7 @@ export default function OnlineGamePage() {
           }}
           lastMove={state.lastMove as { from: Square; to: Square } | null}
         />
+        <CapturedPieces history={history} by={myColor} />
         <div className="flex justify-between rounded-lg bg-surface-2 px-3 py-2 font-mono">
           <span className="font-sans text-sm">{bottomName}</span>
           <span>{formatClock(myColor === 'w' ? state.clock.white : state.clock.black)}</span>

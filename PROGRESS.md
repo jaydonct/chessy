@@ -22,3 +22,4 @@ Next: Board premoves.
 - A: Home dashboard (chess.com-style): greeting, primary play CTAs, quick-link grid, daily-puzzle widget with rating. dailyPuzzle() picks one per UTC day; 3 tests.
 - Fix: matchmaking now only pairs players with the same time control (was pairing 1+0 with 10+0).
 - A: In-game chat: chat:send/chat:message sockets (rate-free, 300 char cap) + GameChat panel on the online game page.
+- A: Online game shows captured pieces + material diff for both sides (history rebuilt from the server PGN).

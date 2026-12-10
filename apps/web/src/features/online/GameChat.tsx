@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ChatMessage } from '../useOnlineGame';
+import type { ChatMessage } from './useOnlineGame';
 
 export function GameChat({
   messages,
