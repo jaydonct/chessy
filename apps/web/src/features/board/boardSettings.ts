@@ -18,12 +18,15 @@ interface BoardSettings {
   showLegalMoves: boolean;
   sound: boolean;
   boardSize: number;
+  /** Piece slide duration in ms; 0 disables the animation. */
+  moveAnimation: number;
   setPieceSet: (p: PieceSet) => void;
   setTheme: (t: BoardTheme) => void;
   setCoordinates: (v: boolean) => void;
   setShowLegalMoves: (v: boolean) => void;
   setSound: (v: boolean) => void;
   setBoardSize: (v: number) => void;
+  setMoveAnimation: (v: number) => void;
 }
 
 export const useBoardSettings = create<BoardSettings>()(
@@ -35,12 +38,14 @@ export const useBoardSettings = create<BoardSettings>()(
       showLegalMoves: true,
       sound: true,
       boardSize: 100,
+      moveAnimation: 200,
       setPieceSet: (pieceSet) => set({ pieceSet }),
       setTheme: (theme) => set({ theme }),
       setCoordinates: (coordinates) => set({ coordinates }),
       setShowLegalMoves: (showLegalMoves) => set({ showLegalMoves }),
       setSound: (sound) => set({ sound }),
       setBoardSize: (boardSize) => set({ boardSize }),
+      setMoveAnimation: (moveAnimation) => set({ moveAnimation }),
     }),
     { name: 'chessarena-board' },
   ),

@@ -77,6 +77,17 @@ h2 {
   scrollbar-color: var(--surface-3) transparent;
 }
 
+/* Piece slide: render the arriving piece offset by the delta from its old
+   square, then animate to 0. --dx/--dy are set inline as board percentages. */
+@keyframes piece-slide {
+  from {
+    transform: translate(var(--dx, 0), var(--dy, 0));
+  }
+  to {
+    transform: translate(0, 0);
+  }
+}
+
 /* Board frame: a recessed well so the board reads as an object, not a div. */
 .board-frame {
   border-radius: 12px;

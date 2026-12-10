@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Chess } from 'chess.js';
 import type { Color, PieceSymbol, Square } from '@/lib/chess/game';
 import { BOARD_THEMES, useBoardSettings } from './boardSettings';
@@ -44,6 +44,14 @@ export const Board = memo(function Board({
   const [rightDrag, setRightDrag] = useState<Square | null>(null);
 
   useEffect(() => setSelected(null), [fen]);
+
+  // Slide animation: track the previous fen so the piece only animates when a
+  // move arrived, not on first render or history jumps.
+  const prevFen = useRef<string | null>(null);
+  const animateMove = prevFen.current !== null && prevFen.current !== fen;
+  useEffect(() => {
+    prevFen.current = fen;
+  }, [fen]);
 
   const board = chess.board();
   const files = orientation === 'w' ? FILES : [...FILES].reverse();
@@ -141,6 +149,21 @@ export const Board = memo(function Board({
             const isDest = dests.has(square);
             const isCapture = Boolean(legalDests.get(square));
             const isLast = lastMove && (lastMove.from === square || lastMove.to === square);
+
+            // Slide the arriving piece in from its origin square.
+            let slideDx: number | undefined;
+            let slideDy: number | undefined;
+            if (animateMove && lastMove && lastMove.to === square) {
+              const toFile = FILES.indexOf(lastMove.to[0] as (typeof FILES)[number]);
+              const fromFile = FILES.indexOf(lastMove.from[0] as (typeof FILES)[number]);
+              const toRank = Number(lastMove.to[1]);
+              const fromRank = Number(lastMove.from[1]);
+              const dx = fromFile - toFile;
+              const dy = fromRank - toRank;
+              slideDx = orientation === 'w' ? dx * 100 : -dx * 100;
+              slideDy = orientation === 'w' ? -dy * 100 : dy * 100;
+            }
+
             return (
               <SquareCell
                 key={square}
@@ -163,6 +186,13 @@ export const Board = memo(function Board({
                 fileLabel={rank === ranks[ranks.length - 1] ? file : undefined}
                 dragging={dragFrom === square}
                 dragOver={dragOver === square}
+                slideDx={slideDx}
+                slideDy={slideDy}
+                slideMs={
+                  slideDx !== undefined && settings.moveAnimation > 0
+                    ? settings.moveAnimation
+                    : undefined
+                }
                 onPointerDown={() => {
                   const myPiece =
                     cell?.color && cell.color === (premoving ? premoveColor : movable);

@@ -65,6 +65,18 @@ export default function SettingsPage() {
         <Row label="Sounds">
           <input type="checkbox" checked={b.sound} onChange={(e) => b.setSound(e.target.checked)} />
         </Row>
+        <Row label="Move animation">
+          <select
+            value={b.moveAnimation}
+            onChange={(e) => b.setMoveAnimation(Number(e.target.value))}
+            className={select}
+          >
+            <option value={0}>Off</option>
+            <option value={100}>Fast</option>
+            <option value={200}>Normal</option>
+            <option value={400}>Slow</option>
+          </select>
+        </Row>
         <Row label="Board size">
           <div className="flex items-center gap-2">
             <input

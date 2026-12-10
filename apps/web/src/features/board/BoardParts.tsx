@@ -27,6 +27,9 @@ export interface SquareCellProps {
   fileLabel?: string;
   dragging: boolean;
   dragOver: boolean;
+  slideDx?: number;
+  slideDy?: number;
+  slideMs?: number;
   onPointerDown: () => void;
   onPointerEnter: () => void;
   onPointerUp: () => void;
@@ -83,6 +86,15 @@ export const SquareCell = memo(function SquareCell(p: SquareCellProps) {
           className={`absolute inset-0 h-full w-full p-[6%] ${
             p.dragging ? 'opacity-50' : ''
           } ${cell.type === 'n' || cell.type === 'b' ? 'scale-[0.95]' : ''}`}
+          style={
+            p.slideMs !== undefined
+              ? {
+                  animation: `piece-slide ${p.slideMs}ms ease-out`,
+                  ['--dx' as string]: `${p.slideDx ?? 0}%`,
+                  ['--dy' as string]: `${p.slideDy ?? 0}%`,
+                }
+              : undefined
+          }
         />
       )}
       {p.dest && !p.capture && (
