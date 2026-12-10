@@ -24,3 +24,4 @@ Next: Board premoves.
 - A: In-game chat: chat:send/chat:message sockets (rate-free, 300 char cap) + GameChat panel on the online game page.
 - A: Online game shows captured pieces + material diff for both sides (history rebuilt from the server PGN).
 - A: /review/:id loads the saved PGN from /api/games/:id; finished online games link straight to review.
+- A: Online game shows the move list (read-only) beside the board.

@@ -4,6 +4,7 @@ import { Chess } from 'chess.js';
 import { Board } from '@/features/board/Board';
 import { Button } from '@/components/ui/Button';
 import { CapturedPieces } from '@/features/play/CapturedPieces';
+import { MoveList } from '@/features/play/MoveList';
 import type { HistoryEntry } from '@/lib/chess/game';
 import { useOnlineGame } from '@/features/online/useOnlineGame';
 import { GameChat } from '@/features/online/GameChat';
@@ -126,6 +127,9 @@ export default function OnlineGamePage() {
           </div>
         )}
         {!online.connected && <p className="mt-2 text-xs text-red-400">Reconnecting…</p>}
+        <div className="mt-3 rounded-xl border border-line bg-surface-2">
+          <MoveList history={history} current={history.length - 1} onSelect={() => {}} />
+        </div>
         <div className="mt-3">
           <GameChat messages={online.chat} onSend={online.sendChat} me={me} />
         </div>
