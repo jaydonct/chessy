@@ -28,11 +28,17 @@ interface SnapshotPayload {
   clock: { white: number; black: number };
 }
 
+export interface ChatMessage {
+  from: string;
+  text: string;
+}
+
 export function useOnlineGame(gameId: string | null) {
   const socketRef = useRef<Socket | null>(null);
   const [state, setState] = useState<OnlineState | null>(null);
   const [connected, setConnected] = useState(false);
   const [drawOffered, setDrawOffered] = useState<string | null>(null);
+  const [chat, setChat] = useState<ChatMessage[]>([]);
 
   const fromSnapshot = useCallback((payload: SnapshotPayload): OnlineState => {
     const mine = payload.players.find((p) => p.socketId === socketRef.current?.id);
@@ -79,6 +85,7 @@ export function useOnlineGame(gameId: string | null) {
       },
     );
     socket.on('draw:offered', ({ by }: { by: string }) => setDrawOffered(by));
+    socket.on('chat:message', (m: ChatMessage) => setChat((c) => [...c.slice(-99), m]));
     socket.on('game:error', ({ error }: { error: string }) => {
       setState((s) => s ?? { ...EMPTY_STATE, id: gameId, termination: error });
     });
@@ -109,11 +116,17 @@ export function useOnlineGame(gameId: string | null) {
     send('draw:accept', { id: gameId });
     setDrawOffered(null);
   }, [gameId, send]);
+  const sendChat = useCallback(
+    (text: string) => gameId && send('chat:send', { id: gameId, text }),
+    [gameId, send],
+  );
 
   return {
     state,
     connected,
     drawOffered,
+    chat,
+    sendChat,
     socket: socketRef.current,
     move,
     resign,

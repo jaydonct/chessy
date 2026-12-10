@@ -2,6 +2,8 @@ import { useParams, Link } from 'react-router-dom';
 import { Board } from '@/features/board/Board';
 import { Button } from '@/components/ui/Button';
 import { useOnlineGame } from '@/features/online/useOnlineGame';
+import { GameChat } from '@/features/online/GameChat';
+import { useAuthStore } from '@/store/auth';
 import { formatClock } from '@/lib/clock/clock';
 import type { Square } from '@/lib/chess/game';
 
@@ -9,6 +11,7 @@ export default function OnlineGamePage() {
   const { id } = useParams();
   const online = useOnlineGame(id ?? null);
   const { state } = online;
+  const me = useAuthStore((s) => s.user?.username ?? '');
 
   if (!state) {
     return <p className="p-8 text-content-muted">Connecting to game…</p>;
@@ -91,6 +94,9 @@ export default function OnlineGamePage() {
           </div>
         )}
         {!online.connected && <p className="mt-2 text-xs text-red-400">Reconnecting…</p>}
+        <div className="mt-3">
+          <GameChat messages={online.chat} onSend={online.sendChat} me={me} />
+        </div>
       </div>
     </div>
   );

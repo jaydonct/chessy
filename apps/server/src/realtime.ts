@@ -160,6 +160,14 @@ export function setupRealtime(server: HttpServer, authFromCookie: AuthFn) {
       finish(io, game, '1/2-1/2', 'agreement');
     });
 
+    socket.on('chat:send', ({ id, text }: { id: string; text?: string }) => {
+      const game = games.get(id);
+      const player = game?.players.find((p) => p.socketId === socket.id);
+      const body = (text ?? '').trim().slice(0, 300);
+      if (!game || !player || !body) return;
+      io.to(id).emit('chat:message', { from: player.username, text: body });
+    });
+
     socket.on('disconnect', () => {
       const i = queue.findIndex((q) => q.socket.id === socket.id);
       if (i >= 0) queue.splice(i, 1);
