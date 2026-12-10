@@ -19,3 +19,4 @@ Next: Board premoves.
 - A: Board-size slider in Settings (60-120%), applied via maxWidth on the board frame.
 - A: Move-animation setting (off/fast/normal/slow) with piece slide between squares.
 - A: Puzzle Rush (3 min, combo scoring) + Streak mode + persistent puzzle rating (Glicko-2) and best-run stats in localStorage.
+- A: Home dashboard (chess.com-style): greeting, primary play CTAs, quick-link grid, daily-puzzle widget with rating. dailyPuzzle() picks one per UTC day; 3 tests.

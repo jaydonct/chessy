@@ -24,6 +24,15 @@ export function pickPuzzle(puzzles: Puzzle[], theme?: string, seed = Math.random
   return pool[Math.floor(seed * pool.length)] ?? null;
 }
 
+/** Same puzzle for everyone on a given day, without a server. */
+export function dailyPuzzle(puzzles: Puzzle[], date = new Date()): Puzzle | null {
+  if (puzzles.length === 0) return null;
+  const day = Math.floor(
+    Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) / 86_400_000,
+  );
+  return puzzles[day % puzzles.length] ?? null;
+}
+
 export const PUZZLE_THEMES = [
   'fork',
   'pin',
