@@ -27,3 +27,4 @@ Next: Board premoves.
 - A: Online game shows the move list (read-only) beside the board.
 - A: Friends: POST/DELETE /api/friends/:username, friends list on the profile, add/remove button when logged in.
 - A: 'Practice this position vs the computer' from any lesson step; PlayComputer accepts ?fen= (useGame startFen).
+- A: PWA: manifest.webmanifest, custom sw.js (app shell cache-first, API network-only), favicon.svg (the referenced icon was missing), SW registered in prod only.

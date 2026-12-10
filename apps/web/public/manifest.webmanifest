@@ -1,0 +1,12 @@
+{
+  "name": "ChessArena",
+  "short_name": "ChessArena",
+  "description": "Play, analyse and learn chess.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e1116",
+  "theme_color": "#7ea94f",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
