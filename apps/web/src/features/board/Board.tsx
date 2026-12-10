@@ -119,9 +119,13 @@ export const Board = memo(function Board({
   );
   const showCoords = settings.coordinates;
   const allArrows = [...arrows, ...userArrows.map((a) => ({ ...a, color: 'rgba(255,170,0,0.7)' }))];
+  const boardScale = settings.boardSize / 100;
 
   return (
-    <div className="board-frame relative w-full select-none">
+    <div
+      className="board-frame relative mx-auto w-full select-none"
+      style={{ maxWidth: `${boardScale * 100}%` }}
+    >
       <div
         role="grid"
         aria-label="Chess board"

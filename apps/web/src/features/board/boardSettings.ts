@@ -17,11 +17,13 @@ interface BoardSettings {
   coordinates: boolean;
   showLegalMoves: boolean;
   sound: boolean;
+  boardSize: number;
   setPieceSet: (p: PieceSet) => void;
   setTheme: (t: BoardTheme) => void;
   setCoordinates: (v: boolean) => void;
   setShowLegalMoves: (v: boolean) => void;
   setSound: (v: boolean) => void;
+  setBoardSize: (v: number) => void;
 }
 
 export const useBoardSettings = create<BoardSettings>()(
@@ -32,11 +34,13 @@ export const useBoardSettings = create<BoardSettings>()(
       coordinates: true,
       showLegalMoves: true,
       sound: true,
+      boardSize: 100,
       setPieceSet: (pieceSet) => set({ pieceSet }),
       setTheme: (theme) => set({ theme }),
       setCoordinates: (coordinates) => set({ coordinates }),
       setShowLegalMoves: (showLegalMoves) => set({ showLegalMoves }),
       setSound: (sound) => set({ sound }),
+      setBoardSize: (boardSize) => set({ boardSize }),
     }),
     { name: 'chessarena-board' },
   ),

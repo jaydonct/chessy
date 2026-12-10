@@ -16,3 +16,4 @@ Next: Board premoves.
 - Fix: piece SVGs moved from root public/pieces to pps/web/public/pieces - they 404'd (SPA fallback served HTML), so boards rendered with no pieces.
 - Fix: pieces (above) + visual pass: new neutral-slate palette, Inter/JetBrains Mono stack, tighter heading tracking, recessed 3D board frame (oard-frame), refined button variants (secondary has border, primary/danger get press state).
 - A: User-drawn arrows: right-click drag draws a yellow arrow, right-click without drag keeps the red square mark, same arrow again to erase.
+- A: Board-size slider in Settings (60-120%), applied via maxWidth on the board frame.

@@ -65,6 +65,20 @@ export default function SettingsPage() {
         <Row label="Sounds">
           <input type="checkbox" checked={b.sound} onChange={(e) => b.setSound(e.target.checked)} />
         </Row>
+        <Row label="Board size">
+          <div className="flex items-center gap-2">
+            <input
+              type="range"
+              min={60}
+              max={120}
+              step={5}
+              value={b.boardSize}
+              onChange={(e) => b.setBoardSize(Number(e.target.value))}
+              className="w-32 accent-[var(--accent)]"
+            />
+            <span className="w-10 text-right text-sm tabular-nums">{b.boardSize}%</span>
+          </div>
+        </Row>
       </Card>
     </div>
   );
