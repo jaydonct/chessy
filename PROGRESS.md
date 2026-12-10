@@ -37,3 +37,4 @@ Next: Board premoves.
 - A: Online player cards show each side's rating (server snapshot includes it).
 - Fix: board click now keeps the selection and shows legal moves (pointerdown selected, then onClick deselected in the same click).
 - Fix: drag shows a ghost piece under the cursor; pointer capture on the grid; drag vs click disambiguated.
+- Fix: analysis stuck on 'Thinking': the unmount cleanup left busyRef true and the queue populated; also no search starts before uciok.
