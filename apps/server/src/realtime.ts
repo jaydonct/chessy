@@ -195,6 +195,7 @@ function snapshot(game: LiveGame) {
       username: p.username,
       color: p.color,
       timeLeft: p.timeLeft,
+      rating: p.userId ? Math.round(findUserById(p.userId)?.rating.rating ?? 0) : null,
     })),
     clock: { white: game.players[0]?.timeLeft ?? 0, black: game.players[1]?.timeLeft ?? 0 },
   };

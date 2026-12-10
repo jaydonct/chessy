@@ -13,6 +13,8 @@ export interface OnlineState {
   myColor: Color | null;
   whiteName: string;
   blackName: string;
+  whiteRating: number | null;
+  blackRating: number | null;
   clock: { white: number; black: number };
   lastMove: { from: string; to: string } | null;
 }
@@ -24,7 +26,7 @@ interface SnapshotPayload {
   started: boolean;
   result: string | null;
   termination: string | null;
-  players: { socketId: string; username: string; color: Color }[];
+  players: { socketId: string; username: string; color: Color; rating?: number | null }[];
   clock: { white: number; black: number };
 }
 
@@ -52,6 +54,8 @@ export function useOnlineGame(gameId: string | null) {
       myColor: mine?.color ?? null,
       whiteName: payload.players[0]?.username ?? 'White',
       blackName: payload.players[1]?.username ?? 'Black',
+      whiteRating: payload.players[0]?.rating ?? null,
+      blackRating: payload.players[1]?.rating ?? null,
       clock: payload.clock ?? { white: 0, black: 0 },
       lastMove: null,
     };
@@ -145,6 +149,8 @@ const EMPTY_STATE: OnlineState = {
   myColor: null,
   whiteName: '',
   blackName: '',
+  whiteRating: null,
+  blackRating: null,
   clock: { white: 0, black: 0 },
   lastMove: null,
 };

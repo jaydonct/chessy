@@ -34,3 +34,4 @@ Next: Board premoves.
 - A: Sidebar user card (initials avatar, username, rating) linking to the profile.
 - A: Player reports: POST /api/reports (stored in db.reports, validated), Report button on profiles.
 - A: Chess960 also available vs the computer (variant toggle, random layout per game).
+- A: Online player cards show each side's rating (server snapshot includes it).

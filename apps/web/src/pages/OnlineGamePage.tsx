@@ -56,6 +56,8 @@ export default function OnlineGamePage() {
   const topName = myColor === 'w' ? state.blackName : state.whiteName;
   const bottomName = myColor === 'w' ? state.whiteName : state.blackName;
   const topColor = myColor === 'w' ? 'b' : 'w';
+  const topRating = (topColor === 'w' ? state.whiteRating : state.blackRating) ?? undefined;
+  const bottomRating = (myColor === 'w' ? state.whiteRating : state.blackRating) ?? undefined;
   const turn = state.fen.includes(' b ') ? 'b' : 'w';
 
   return (
@@ -67,6 +69,7 @@ export default function OnlineGamePage() {
             ms={topColor === 'w' ? state.clock.white : state.clock.black}
             active={!state.result && turn === topColor}
             label={topName}
+            rating={topRating}
           />
           <CapturedPieces history={history} by={topColor} />
         </div>
@@ -87,6 +90,7 @@ export default function OnlineGamePage() {
             ms={myColor === 'w' ? state.clock.white : state.clock.black}
             active={!state.result && turn === myColor}
             label={bottomName}
+            rating={bottomRating}
           />
           <CapturedPieces history={history} by={myColor} />
         </div>
