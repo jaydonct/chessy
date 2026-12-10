@@ -8,5 +8,8 @@ export default defineConfig({
       '@shared': fileURLToPath(new URL('../../packages/shared/src', import.meta.url)),
     },
   },
-  test: { environment: 'node' },
+  test: {
+    environment: 'node',
+    include: ['src/**/*.test.ts', '../../packages/shared/src/**/*.test.ts'],
+  },
 });
