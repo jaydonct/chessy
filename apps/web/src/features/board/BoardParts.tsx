@@ -31,7 +31,8 @@ export interface SquareCellProps {
   onPointerEnter: () => void;
   onPointerUp: () => void;
   onClick: () => void;
-  onMark: () => void;
+  onRightDown: () => void;
+  onRightUp: () => void;
 }
 
 export const SquareCell = memo(function SquareCell(p: SquareCellProps) {
@@ -49,13 +50,16 @@ export const SquareCell = memo(function SquareCell(p: SquareCellProps) {
           p.onClick();
         }
       }}
-      onPointerDown={p.onPointerDown}
-      onPointerEnter={p.onPointerEnter}
-      onPointerUp={p.onPointerUp}
-      onContextMenu={(e) => {
-        e.preventDefault();
-        p.onMark();
+      onPointerDown={(e) => {
+        if (e.button === 2) p.onRightDown();
+        else if (e.button === 0) p.onPointerDown();
       }}
+      onPointerEnter={p.onPointerEnter}
+      onPointerUp={(e) => {
+        if (e.button === 2) p.onRightUp();
+        else if (e.button === 0) p.onPointerUp();
+      }}
+      onContextMenu={(e) => e.preventDefault()}
       className="relative cursor-pointer outline-none"
       style={{ background: p.light ? p.theme.light : p.theme.dark }}
     >

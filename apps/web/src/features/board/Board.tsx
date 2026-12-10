@@ -40,6 +40,8 @@ export const Board = memo(function Board({
   const [promotion, setPromotion] = useState<{ from: Square; to: Square } | null>(null);
   const [marks, setMarks] = useState<Set<string>>(new Set());
   const [premove, setPremove] = useState<{ from: Square; to: Square } | null>(null);
+  const [userArrows, setUserArrows] = useState<{ from: Square; to: Square }[]>([]);
+  const [rightDrag, setRightDrag] = useState<Square | null>(null);
 
   useEffect(() => setSelected(null), [fen]);
 
@@ -116,6 +118,7 @@ export const Board = memo(function Board({
     settings.showLegalMoves ? [...legalDests.keys(), ...hintMoves] : hintMoves,
   );
   const showCoords = settings.coordinates;
+  const allArrows = [...arrows, ...userArrows.map((a) => ({ ...a, color: 'rgba(255,170,0,0.7)' }))];
 
   return (
     <div className="board-frame relative w-full select-none">
@@ -178,18 +181,29 @@ export const Board = memo(function Board({
                   setDragOver(null);
                 }}
                 onClick={() => handleSquare(square, cell?.color)}
-                onMark={() => {
-                  const next = new Set(marks);
-                  if (next.has(square)) next.delete(square);
-                  else next.add(square);
-                  setMarks(next);
+                onRightDown={() => setRightDrag(square)}
+                onRightUp={() => {
+                  if (rightDrag && rightDrag !== square) {
+                    setUserArrows((prev) => {
+                      const exists = prev.some((a) => a.from === rightDrag && a.to === square);
+                      if (exists)
+                        return prev.filter((a) => !(a.from === rightDrag && a.to === square));
+                      return [...prev, { from: rightDrag, to: square }];
+                    });
+                  } else if (rightDrag === square) {
+                    const next = new Set(marks);
+                    if (next.has(square)) next.delete(square);
+                    else next.add(square);
+                    setMarks(next);
+                  }
+                  setRightDrag(null);
                 }}
               />
             );
           }),
         )}
       </div>
-      <Arrows arrows={arrows} orientation={orientation} />
+      <Arrows arrows={allArrows} orientation={orientation} />
       <span className="sr-only" aria-live="polite">
         {lastMove ? `Last move ${lastMove.from} to ${lastMove.to}` : ''}
       </span>
