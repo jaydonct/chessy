@@ -25,6 +25,27 @@ export function AppShell() {
         <NavLink to="/" className="mb-4 px-3 py-2 text-lg font-bold text-content">
           {brand.name}
         </NavLink>
+        {user && (
+          <Link
+            to={`/profile/${user.username}`}
+            className="mb-3 flex items-center gap-2 rounded-lg bg-surface-3/60 px-2 py-2 hover:bg-surface-3"
+          >
+            <span
+              aria-hidden
+              className="grid h-8 w-8 shrink-0 place-items-center rounded bg-accent/20 text-xs font-bold text-accent"
+            >
+              {user.username.slice(0, 2).toUpperCase()}
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-sm font-medium text-content">
+                {user.username}
+              </span>
+              <span className="block text-xs text-content-muted tabular-nums">
+                {Math.round(user.rating.rating)}
+              </span>
+            </span>
+          </Link>
+        )}
         {links.map((l) => (
           <NavLink
             key={l.to}
@@ -41,12 +62,6 @@ export function AppShell() {
         <div className="mt-auto flex flex-col gap-1">
           {user ? (
             <>
-              <Link
-                to={`/profile/${user.username}`}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-content-muted hover:text-content"
-              >
-                {user.username}
-              </Link>
               <button
                 onClick={() => void logout()}
                 className="rounded-lg px-3 py-2 text-left text-sm font-medium text-content-muted hover:text-content"
