@@ -33,3 +33,4 @@ Next: Board premoves.
 - A: Player cards: clock shows an initials avatar + optional rating; online game uses it for both sides.
 - A: Sidebar user card (initials avatar, username, rating) linking to the profile.
 - A: Player reports: POST /api/reports (stored in db.reports, validated), Report button on profiles.
+- A: Chess960 also available vs the computer (variant toggle, random layout per game).
