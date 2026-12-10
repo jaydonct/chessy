@@ -30,12 +30,8 @@ export interface SquareCellProps {
   slideDx?: number;
   slideDy?: number;
   slideMs?: number;
-  onPointerDown: () => void;
-  onPointerEnter: () => void;
-  onPointerUp: () => void;
-  onClick: () => void;
-  onRightDown: () => void;
-  onRightUp: () => void;
+  /** Keyboard activation (Enter/Space). Pointer input is handled by the board. */
+  onActivate: () => void;
 }
 
 export const SquareCell = memo(function SquareCell(p: SquareCellProps) {
@@ -46,24 +42,15 @@ export const SquareCell = memo(function SquareCell(p: SquareCellProps) {
       tabIndex={0}
       aria-label={`${square}${cell ? ` ${cell.color === 'w' ? 'white' : 'black'} ${cell.type}` : ''}`}
       aria-selected={p.selected}
-      onClick={p.onClick}
+      onClick={p.onActivate}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          p.onClick();
+          p.onActivate();
         }
       }}
-      onPointerDown={(e) => {
-        if (e.button === 2) p.onRightDown();
-        else if (e.button === 0) p.onPointerDown();
-      }}
-      onPointerEnter={p.onPointerEnter}
-      onPointerUp={(e) => {
-        if (e.button === 2) p.onRightUp();
-        else if (e.button === 0) p.onPointerUp();
-      }}
       onContextMenu={(e) => e.preventDefault()}
-      className="relative cursor-pointer outline-none"
+      className="relative outline-none"
       style={{ background: p.light ? p.theme.light : p.theme.dark }}
     >
       {p.last && <div className="pointer-events-none absolute inset-0 bg-yellow-400/40" />}
@@ -84,7 +71,7 @@ export const SquareCell = memo(function SquareCell(p: SquareCellProps) {
           alt=""
           draggable={false}
           className={`absolute inset-0 h-full w-full p-[6%] ${
-            p.dragging ? 'opacity-50' : ''
+            p.dragging ? 'opacity-25' : ''
           } ${cell.type === 'n' || cell.type === 'b' ? 'scale-[0.95]' : ''}`}
           style={
             p.slideMs !== undefined

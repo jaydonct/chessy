@@ -32,11 +32,14 @@ export function useEngine() {
   const [failed, setFailed] = useState(false);
   const [lines, setLines] = useState<EngineLine[]>([]);
   const [depth, setDepth] = useState(0);
+  const readyRef = useRef(false);
 
   const pump = useCallback(() => {
     const worker = workerRef.current;
     const next = queueRef.current[0];
     if (!worker || !next || busyRef.current) return;
+    // Never send a search before the engine finished its UCI handshake.
+    if (!readyRef.current) return;
     busyRef.current = true;
     setLines([]);
     setDepth(0);
@@ -50,7 +53,11 @@ export function useEngine() {
       worker.onerror = () => setFailed(true);
       worker.onmessage = (e: MessageEvent) => {
         const line = typeof e.data === 'string' ? e.data : String(e.data);
-        if (line === 'uciok') setReady(true);
+        if (line === 'uciok') {
+          readyRef.current = true;
+          setReady(true);
+          pump();
+        }
         const current = queueRef.current[0];
         if (!current) return;
         if (line.startsWith('bestmove')) {
@@ -61,6 +68,7 @@ export function useEngine() {
           pump();
           return;
         }
+        // Only the running search may update the visible lines.
         if (line.startsWith('info') && line.includes(' pv ') && !line.includes('bound')) {
           const [parsed] = parseInfo(line);
           if (!parsed) return;
@@ -89,8 +97,12 @@ export function useEngine() {
   useEffect(() => {
     ensureWorker();
     return () => {
+      // Drop pending searches: their promises can never resolve once the worker
+      // is gone, and a stale busy flag would block every later search.
       workerRef.current?.terminate();
       workerRef.current = null;
+      queueRef.current = [];
+      busyRef.current = false;
     };
   }, [ensureWorker]);
 

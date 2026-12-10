@@ -35,3 +35,4 @@ Next: Board premoves.
 - A: Player reports: POST /api/reports (stored in db.reports, validated), Report button on profiles.
 - A: Chess960 also available vs the computer (variant toggle, random layout per game).
 - A: Online player cards show each side's rating (server snapshot includes it).
+- Fix: board click now keeps the selection and shows legal moves (pointerdown selected, then onClick deselected in the same click).
