@@ -20,3 +20,4 @@ Next: Board premoves.
 - A: Move-animation setting (off/fast/normal/slow) with piece slide between squares.
 - A: Puzzle Rush (3 min, combo scoring) + Streak mode + persistent puzzle rating (Glicko-2) and best-run stats in localStorage.
 - A: Home dashboard (chess.com-style): greeting, primary play CTAs, quick-link grid, daily-puzzle widget with rating. dailyPuzzle() picks one per UTC day; 3 tests.
+- Fix: matchmaking now only pairs players with the same time control (was pairing 1+0 with 10+0).

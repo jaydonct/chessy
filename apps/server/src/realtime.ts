@@ -100,11 +100,16 @@ export function setupRealtime(server: HttpServer, authFromCookie: AuthFn) {
     });
 
     socket.on('queue:join', (payload: { minutes?: number; increment?: number } = {}) => {
-      queue.push({ socket, minutes: payload.minutes ?? 5, increment: payload.increment ?? 0 });
-      if (queue.length >= 2) {
-        const a = queue.shift()!;
-        const b = queue.shift()!;
-        pairPlayers(io, a, b);
+      const entry = { socket, minutes: payload.minutes ?? 5, increment: payload.increment ?? 0 };
+      // Only pair players who asked for the same time control.
+      const rival = queue.find(
+        (q) => q.minutes === entry.minutes && q.increment === entry.increment,
+      );
+      if (rival) {
+        queue.splice(queue.indexOf(rival), 1);
+        pairPlayers(io, rival, entry);
+      } else {
+        queue.push(entry);
       }
     });
 
