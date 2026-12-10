@@ -36,3 +36,4 @@ Next: Board premoves.
 - A: Chess960 also available vs the computer (variant toggle, random layout per game).
 - A: Online player cards show each side's rating (server snapshot includes it).
 - Fix: board click now keeps the selection and shows legal moves (pointerdown selected, then onClick deselected in the same click).
+- Fix: drag shows a ghost piece under the cursor; pointer capture on the grid; drag vs click disambiguated.
