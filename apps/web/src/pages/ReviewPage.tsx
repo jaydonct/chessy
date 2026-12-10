@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { Chess } from 'chess.js';
 import { Board } from '@/features/board/Board';
 import { Button } from '@/components/ui/Button';
@@ -6,6 +7,7 @@ import { ImportBox } from '@/features/play/ImportBox';
 import { useReview } from '@/features/review/useReview';
 import { CLASS_LABELS, type MoveClass } from '@/lib/review/classify';
 import { EvalGraph } from '@/features/review/EvalGraph';
+import { api } from '@/lib/api';
 
 export const CLASS_COLOR: Record<MoveClass, string> = {
   brilliant: 'text-cyan-400',
@@ -21,10 +23,19 @@ export const CLASS_COLOR: Record<MoveClass, string> = {
 };
 
 export default function ReviewPage() {
+  const { id } = useParams();
   const [pgn, setPgn] = useState('');
   const [ply, setPly] = useState<number | null>(null);
   const { run, progress, running, review } = useReview();
   const [error, setError] = useState('');
+
+  // /review/:id pulls the saved PGN for a finished online game.
+  useEffect(() => {
+    if (!id) return;
+    void api<{ pgn?: string }>(`/api/games/${id}`)
+      .then((g) => g.pgn && setPgn(g.pgn))
+      .catch(() => setError('That game could not be loaded.'));
+  }, [id]);
 
   const start = () => {
     try {

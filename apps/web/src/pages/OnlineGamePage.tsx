@@ -93,9 +93,17 @@ export default function OnlineGamePage() {
                   : 'Black wins'}
             </p>
             <p className="text-sm text-content-muted">{state.termination}</p>
-            <Link to="/play" className="mt-3 inline-block text-accent underline">
-              Back to play
-            </Link>
+            <div className="mt-3 flex flex-col gap-2">
+              <Link
+                to={`/review/${state.id}`}
+                className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-hover"
+              >
+                Review game
+              </Link>
+              <Link to="/play" className="text-accent underline">
+                Back to play
+              </Link>
+            </div>
           </div>
         ) : (
           <div className="space-y-2">
