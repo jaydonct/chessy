@@ -51,3 +51,6 @@ Next: Board premoves.
 - A: Sidebar pinned to the viewport (sticky, h-screen) so Settings and theme sit at the bottom of the screen, not the page.
 - A: Monochrome SVG icon set for nav/mobile/settings; no emoji anywhere.
 - A: Optional password per profile: a taken name needs the right password; verified create/deny/wrong/restore.
+- A: Log out in the sidebar (drops cookie + stored name, gate asks again).
+- A: Custom time control on the lobby (minutes + increment, 1-180).
+- Fix: arrowhead 3.2 -> 4.4 units (between the tiny one and the 9.6 square-filling one).

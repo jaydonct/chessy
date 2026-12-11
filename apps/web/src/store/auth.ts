@@ -92,7 +92,10 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
     }
   },
   logout: async () => {
+    // Drop the cookie and the remembered name, then let the gate ask again.
     await api('/api/auth/logout', { method: 'POST' }).catch(() => undefined);
-    set({ user: null });
+    localStorage.removeItem(NAME_KEY);
+    set({ user: null, captcha: null, error: '' });
+    await get().refresh();
   },
 }));

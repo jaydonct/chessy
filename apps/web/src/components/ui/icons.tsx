@@ -116,3 +116,21 @@ export function IconFlame(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function IconLogout(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M14.5 4.5h-8a1.5 1.5 0 0 0-1.5 1.5v12a1.5 1.5 0 0 0 1.5 1.5h8" />
+      <path d="M18.5 8.5 22 12l-3.5 3.5M22 12H10" />
+    </svg>
+  );
+}
+
+export function IconUser(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="8.5" r="3.5" />
+      <path d="M5 20c0-3.4 3.1-5.5 7-5.5s7 2.1 7 5.5" />
+    </svg>
+  );
+}

@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
+﻿import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ErrorBoundary } from './ErrorBoundary';
 import { useUiStore } from '@/store/ui';
@@ -9,6 +9,7 @@ import {
   IconChart,
   IconGear,
   IconGrid,
+  IconLogout,
   IconMoon,
   IconPuzzle,
   IconSun,
@@ -23,18 +24,25 @@ const links = [
   { to: '/openings', key: 'nav.openings', Icon: IconGrid },
 ];
 
+const iconCls = 'h-[18px] w-[18px] shrink-0';
+
 const navCls = ({ isActive }: { isActive: boolean }) =>
   'flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-smooth ' +
   (isActive ? 'bg-surface-3 text-content' : 'text-content-muted hover:text-content');
-const iconCls = 'h-[18px] w-[18px] shrink-0';
+
 const mobileCls = ({ isActive }: { isActive: boolean }) =>
   'flex flex-col items-center gap-1 px-2 py-1 text-[11px] font-medium ' +
   (isActive ? 'text-accent' : 'text-content-muted');
 
+const rowCls =
+  'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium ' +
+  'text-content-muted transition-smooth hover:bg-surface-3 hover:text-content';
 export function AppShell() {
   const { t } = useTranslation();
   const { theme, toggleTheme } = useUiStore();
   const user = useAuthStore((s) => s.user);
+  const logout = useAuthStore((s) => s.logout);
+  const isDark = theme === 'dark';
 
   return (
     <div className="flex min-h-full flex-col md:flex-row">
@@ -43,6 +51,7 @@ export function AppShell() {
           <IconGrid className="h-5 w-5 text-accent" />
           <span className="text-base font-bold tracking-tight text-content">{brand.name}</span>
         </NavLink>
+
         {user && (
           <Link
             to={'/profile/' + user.username}
@@ -61,6 +70,7 @@ export function AppShell() {
             </span>
           </Link>
         )}
+
         <nav className="flex flex-col gap-0.5">
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} className={navCls}>
@@ -70,21 +80,25 @@ export function AppShell() {
           ))}
         </nav>
 
-        {/* Settings and theme pin to the bottom of the viewport, not the page. */}
+        {/* Settings, theme and log out stay pinned to the bottom of the screen. */}
         <div className="mt-auto flex flex-col gap-0.5 border-t border-line pt-2">
           <NavLink to="/settings" className={navCls}>
             <IconGear className={iconCls} />
             {t('nav.settings')}
           </NavLink>
-          <button
-            onClick={toggleTheme}
-            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-content-muted transition-smooth hover:bg-surface-3 hover:text-content"
-          >
-            {theme === 'dark' ? <IconSun className={iconCls} /> : <IconMoon className={iconCls} />}
-            {theme === 'dark' ? 'Light theme' : 'Dark theme'}
+          <button onClick={toggleTheme} className={rowCls}>
+            {isDark ? <IconSun className={iconCls} /> : <IconMoon className={iconCls} />}
+            {isDark ? 'Light theme' : 'Dark theme'}
           </button>
+          {user && (
+            <button onClick={() => void logout()} className={rowCls}>
+              <IconLogout className={iconCls} />
+              Log out
+            </button>
+          )}
         </div>
       </aside>
+
       <main className="flex-1 pb-16 md:pb-0">
         <ErrorBoundary>
           <Outlet />
