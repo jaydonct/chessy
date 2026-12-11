@@ -55,6 +55,38 @@ function rateLimit(req: express.Request, res: express.Response, next: express.Ne
   next();
 }
 
+/**
+ * Lightweight arithmetic challenge, no third-party captcha service.
+ * The answer lives in memory for two minutes and can be solved only once.
+ */
+const captchas = new Map<string, { answer: number; exp: number }>();
+function issueCaptcha(): { id: string; question: string } {
+  const a = Math.floor(Math.random() * 9) + 1;
+  const b = Math.floor(Math.random() * 9) + 1;
+  const op = Math.random() < 0.5 ? '+' : 'x';
+  const id = randomBytes(8).toString('hex');
+  captchas.set(id, { answer: op === '+' ? a + b : a * b, exp: Date.now() + 120_000 });
+  if (captchas.size > 5000) {
+    const now = Date.now();
+    for (const [key, value] of captchas) if (value.exp < now) captchas.delete(key);
+  }
+  return { id, question: `${a} ${op} ${b}` };
+}
+function solveCaptcha(id: unknown, answer: unknown): boolean {
+  if (typeof id !== 'string' || typeof answer !== 'number') return false;
+  const entry = captchas.get(id);
+  if (!entry || entry.exp < Date.now()) return false;
+  captchas.delete(id);
+  return entry.answer === answer;
+}
+
+/** Expose the challenge so the web client can show it before creating a name. */
+app.get('/api/captcha', rateLimit, (_req, res) => {
+  res.json(issueCaptcha());
+});
+
+export const captchaGate = { issueCaptcha, solveCaptcha };
+
 const credentials = z.object({
   username: z
     .string()
@@ -128,6 +160,16 @@ app.post('/api/guest', rateLimit, (req, res) => {
 
   const claims = authFromCookie(req);
   const mine = claims ? findUserById(claims.id) : null;
+
+  // Creating a brand-new identity needs the captcha; renaming your own profile
+  // does not, so a returning browser never sees the challenge twice.
+  if (!mine) {
+    const body = req.body as { captchaId?: unknown; captchaAnswer?: unknown };
+    if (!solveCaptcha(body.captchaId, body.captchaAnswer)) {
+      return res.status(400).json({ error: 'Captcha required', captcha: true });
+    }
+  }
+
   if (mine) {
     // Rename, unless another player already holds the name.
     const taken = findUserByName(name);

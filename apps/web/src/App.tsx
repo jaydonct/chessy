@@ -1,8 +1,10 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes } from 'react-router-dom';
+import { useAuthStore } from '@/store/auth';
 import { AppShell } from '@/components/layout/AppShell';
 import { Landing } from '@/pages/Landing';
 import { useSmoothScroll } from '@/lib/ui/useSmoothScroll';
+import { CaptchaGate } from '@/features/auth/CaptchaGate';
 
 const PlayHub = lazy(() => import('@/pages/PlayHub'));
 const PlayComputer = lazy(() => import('@/pages/PlayComputer'));
@@ -22,8 +24,13 @@ const LoginPage = lazy(() => import('@/pages/LoginPage'));
 
 export function App() {
   useSmoothScroll();
+  const refresh = useAuthStore((s) => s.refresh);
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
   return (
     <Suspense fallback={<div className="p-8 text-content-muted">Loading…</div>}>
+      <CaptchaGate />
       <Routes>
         <Route element={<AppShell />}>
           <Route path="/" element={<Landing />} />
