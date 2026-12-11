@@ -46,3 +46,4 @@ Next: Board premoves.
 - Fix: scroll felt like concrete - my scroll-interception hook fought native scrolling; deleted it (native scroll needs no helper).
 - A: No emoji in UI: new line-icon set (clock, flame) in components/ui/icons.tsx, figurines replaced with letters, gate copy cleaned.
 - A: Login/register pages removed; one accountless flow with the captcha gate plus a name field in Settings.
+- Fix: page crashes showed a black screen; ErrorBoundary around every Claude Sonnet 5.5 shows a retry panel instead.

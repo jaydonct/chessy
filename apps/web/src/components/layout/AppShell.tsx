@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
+import { ErrorBoundary } from './ErrorBoundary';
 import { useTranslation } from 'react-i18next';
 import { useUiStore } from '@/store/ui';
 import { brand } from '@/config/brand';
@@ -78,7 +79,9 @@ export function AppShell() {
       </aside>
 
       <main className="flex-1 pb-16 md:pb-0">
-        <Outlet />
+        <ErrorBoundary>
+          <Outlet />
+        </ErrorBoundary>
       </main>
 
       <nav className="fixed inset-x-0 bottom-0 z-10 flex justify-around border-t border-line bg-surface-2 py-2 md:hidden">

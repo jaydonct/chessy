@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { useAuthStore } from '@/store/auth';
 import { AppShell } from '@/components/layout/AppShell';
+import { ErrorBoundary } from '@/components/layout/ErrorBoundary';
 import { Landing } from '@/pages/Landing';
 import { CaptchaGate } from '@/features/auth/CaptchaGate';
 
@@ -30,7 +31,14 @@ export function App() {
       <CaptchaGate />
       <Routes>
         <Route element={<AppShell />}>
-          <Route path="/" element={<Landing />} />
+          <Route
+            path="/"
+            element={
+              <ErrorBoundary>
+                <Landing />
+              </ErrorBoundary>
+            }
+          />
           <Route path="/play" element={<PlayHub />} />
           <Route path="/play/computer" element={<PlayComputer />} />
           <Route path="/play/local" element={<PlayLocal />} />
