@@ -47,3 +47,7 @@ Next: Board premoves.
 - A: No emoji in UI: new line-icon set (clock, flame) in components/ui/icons.tsx, figurines replaced with letters, gate copy cleaned.
 - A: Login/register pages removed; one accountless flow with the captcha gate plus a name field in Settings.
 - Fix: page crashes showed a black screen; ErrorBoundary around every Claude Sonnet 5.5 shows a retry panel instead.
+- A: Leaderboard removed (no audience).
+- A: Sidebar pinned to the viewport (sticky, h-screen) so Settings and theme sit at the bottom of the screen, not the page.
+- A: Monochrome SVG icon set for nav/mobile/settings; no emoji anywhere.
+- A: Optional password per profile: a taken name needs the right password; verified create/deny/wrong/restore.

@@ -18,7 +18,6 @@ const LessonPage = lazy(() => import('@/pages/LessonPage'));
 const OpeningsPage = lazy(() => import('@/pages/OpeningsPage'));
 const LobbyPage = lazy(() => import('@/pages/LobbyPage'));
 const OnlineGamePage = lazy(() => import('@/pages/OnlineGamePage'));
-const LeaderboardPage = lazy(() => import('@/pages/LeaderboardPage'));
 const ProfilePage = lazy(() => import('@/pages/ProfilePage'));
 
 export function App() {
@@ -50,7 +49,6 @@ export function App() {
           <Route path="/learn/:slug" element={<LessonPage />} />
           <Route path="/openings" element={<OpeningsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
-          <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route path="/profile/:username" element={<ProfilePage />} />
           <Route path="/play/online" element={<LobbyPage />} />
           <Route path="/play/online/:id" element={<OnlineGamePage />} />

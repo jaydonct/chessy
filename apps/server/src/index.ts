@@ -181,9 +181,16 @@ app.post('/api/guest', rateLimit, (req, res) => {
     return res.json(publicUser(mine));
   }
 
-  // New browser: reuse a name-matching passwordless profile, else create one.
+  // New browser: take the name if it is free, otherwise it must be unlocked.
   const existing = findUserByName(name);
-  const user = existing ?? createGuest(name);
+  const body = req.body as { password?: unknown };
+  const password = typeof body.password === 'string' ? body.password : '';
+  if (existing?.passwordHash && !verifyPassword(password, existing.passwordHash)) {
+    return res
+      .status(401)
+      .json({ error: 'That name is taken. Enter its password or pick another.' });
+  }
+  const user = existing ?? createGuest(name, password);
   const token = jwt.sign({ id: user.id, username: user.username }, SECRET, { expiresIn: '365d' });
   res.cookie('token', token, { httpOnly: true, sameSite: 'lax', maxAge: 365 * 24 * 3600 * 1000 });
   res.json(publicUser(user));

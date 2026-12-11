@@ -23,11 +23,12 @@ export default function SettingsPage() {
   const rename = useAuthStore((s) => s.rename);
   const authError = useAuthStore((s) => s.error);
   const [name, setName] = useState('');
+  const [password, setPassword] = useState('');
 
   const saveName = async () => {
     const clean = name.trim();
     if (!clean) return;
-    await rename(clean);
+    await rename(clean, undefined, password.trim() || undefined);
     setName('');
   };
   return (
@@ -54,6 +55,16 @@ export default function SettingsPage() {
           <button onClick={toggleTheme} className={select}>
             {theme === 'dark' ? 'Dark' : 'Light'}
           </button>
+        </Row>
+        <Row label="Password">
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Optional"
+            autoComplete="new-password"
+            className="w-32 rounded-lg bg-surface-3 px-2 py-1 text-sm"
+          />
         </Row>
         <Row label="Piece set">
           <select

@@ -7,7 +7,7 @@ interface AuthState {
   error: string;
   captcha: { id: string; question: string } | null;
   refresh: () => Promise<void>;
-  rename: (username: string, answer?: number) => Promise<boolean>;
+  rename: (username: string, answer?: number, password?: string) => Promise<boolean>;
   login: (username: string, password: string) => Promise<boolean>;
   register: (username: string, password: string) => Promise<boolean>;
   logout: () => Promise<void>;
@@ -50,10 +50,11 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
       set({ user: null, loading: false });
     }
   },
-  rename: async (username, answer) => {
+  rename: async (username, answer, password) => {
     try {
       const captcha = get().captcha;
       const body: Record<string, unknown> = { username };
+      if (password) body.password = password;
       if (captcha && answer !== undefined) {
         body.captchaId = captcha.id;
         body.captchaAnswer = answer;

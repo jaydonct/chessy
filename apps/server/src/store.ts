@@ -94,11 +94,11 @@ export function createUser(username: string, password: string): UserRecord {
   return user;
 }
 
-export function createGuest(username: string): UserRecord {
+export function createGuest(username: string, password = ''): UserRecord {
   const user: UserRecord = {
     id: randomBytes(8).toString('hex'),
     username,
-    passwordHash: '',
+    passwordHash: password ? hashPassword(password) : '',
     rating: { ...DEFAULT_RATING },
     createdAt: new Date().toISOString(),
   };

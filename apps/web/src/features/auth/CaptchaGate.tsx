@@ -12,6 +12,7 @@ export function CaptchaGate() {
   const error = useAuthStore((s) => s.error);
   const [name, setName] = useState('');
   const [answer, setAnswer] = useState('');
+  const [password, setPassword] = useState('');
 
   if (!captcha) return null;
 
@@ -28,7 +29,7 @@ export function CaptchaGate() {
             e.preventDefault();
             const value = Number(answer);
             if (!Number.isFinite(value)) return;
-            void rename(name.trim() || 'Guest', value);
+            void rename(name.trim() || 'Guest', value, password.trim() || undefined);
           }}
         >
           <div>
@@ -41,6 +42,19 @@ export function CaptchaGate() {
               onChange={(e) => setName(e.target.value)}
               placeholder="Your name"
               maxLength={20}
+              className="w-full rounded-lg bg-surface-3 px-3 py-2 text-sm"
+            />
+          </div>
+          <div>
+            <label htmlFor="guest-pass" className="mb-1 block text-sm">
+              Password <span className="text-content-muted">(optional)</span>
+            </label>
+            <input
+              id="guest-pass"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="new-password"
               className="w-full rounded-lg bg-surface-3 px-3 py-2 text-sm"
             />
           </div>
