@@ -54,3 +54,6 @@ Next: Board premoves.
 - A: Log out in the sidebar (drops cookie + stored name, gate asks again).
 - A: Custom time control on the lobby (minutes + increment, 1-180).
 - Fix: arrowhead 3.2 -> 4.4 units (between the tiny one and the 9.6 square-filling one).
+- Fix: captcha challenge can retry on same question (check answer first, delete only on success).
+- A: Split Sign up and Log in tabs; password now 4-12 chars (required, not optional).
+- A: Login with password restores profiles from other browsers with same name+password.

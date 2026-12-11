@@ -15,6 +15,7 @@ import {
   findUserByName,
   persist,
   verifyPassword,
+  hashPassword,
 } from './store.ts';
 import { setupRealtime } from './realtime.ts';
 
@@ -76,8 +77,9 @@ function solveCaptcha(id: unknown, answer: unknown): boolean {
   if (typeof id !== 'string' || typeof answer !== 'number') return false;
   const entry = captchas.get(id);
   if (!entry || entry.exp < Date.now()) return false;
+  if (entry.answer !== answer) return false;
   captchas.delete(id);
-  return entry.answer === answer;
+  return true;
 }
 
 /** Expose the challenge so the web client can show it before creating a name. */
@@ -93,7 +95,7 @@ const credentials = z.object({
     .min(3)
     .max(24)
     .regex(/^[a-zA-Z0-9_]+$/),
-  password: z.string().min(8).max(72),
+  password: z.string().min(4).max(12),
 });
 
 function publicUser(u: {
@@ -185,12 +187,16 @@ app.post('/api/guest', rateLimit, (req, res) => {
   const existing = findUserByName(name);
   const body = req.body as { password?: unknown };
   const password = typeof body.password === 'string' ? body.password : '';
+  if (password.length < 4 || password.length > 12) {
+    return res.status(400).json({ error: 'Password must be 4-12 characters' });
+  }
   if (existing?.passwordHash && !verifyPassword(password, existing.passwordHash)) {
     return res
       .status(401)
       .json({ error: 'That name is taken. Enter its password or pick another.' });
   }
   const user = existing ?? createGuest(name, password);
+  if (existing && !existing.passwordHash) existing.passwordHash = hashPassword(password);
   const token = jwt.sign({ id: user.id, username: user.username }, SECRET, { expiresIn: '365d' });
   res.cookie('token', token, { httpOnly: true, sameSite: 'lax', maxAge: 365 * 24 * 3600 * 1000 });
   res.json(publicUser(user));
