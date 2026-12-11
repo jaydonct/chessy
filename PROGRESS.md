@@ -42,3 +42,4 @@ Next: Board premoves.
 - Fix: puzzle crash (black screen) - Board threw on an empty FEN and unmounted the whole app; new Chess() now falls back to the start position.
 - Fix: analysis arrowhead was scaled by strokeWidth (markerUnits default), so it covered a whole square; now userSpaceOnUse + 3.2 units.
 - A: Orange theme (accent #f97316, warm boards) + landing page restructured like taketaketake: hero, Play/Study sections, daily-puzzle block
+- A: Captcha gate: GET /api/captcha issues a one-shot arithmetic challenge; /api/guest requires it for new identities (renames exempt). CaptchaGate modal on first visit.
