@@ -19,16 +19,16 @@
 
 /* Dark is the default; .light on <html> switches themes. */
 :root {
-  --surface: #0e1116;
-  --surface-2: #161a21;
-  --surface-3: #20252e;
-  --content: #eef1f6;
-  --content-muted: #98a1b0;
-  --accent: #7ea94f;
-  --accent-hover: #8cbb58;
-  --line: #272d38;
-  --board-light: #ebecd0;
-  --board-dark: #6d8a52;
+  --surface: #120f0c;
+  --surface-2: #1b1614;
+  --surface-3: #2a221d;
+  --content: #f7f1ec;
+  --content-muted: #a99a8e;
+  --accent: #f97316;
+  --accent-hover: #fb923c;
+  --line: #3a2f26;
+  --board-light: #f2e2c9;
+  --board-dark: #b07d4e;
 }
 
 :root.light {
@@ -37,11 +37,11 @@
   --surface-3: #e9edf2;
   --content: #14181f;
   --content-muted: #5b6472;
-  --accent: #6a9740;
-  --accent-hover: #5a8335;
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
   --line: #dbe1e8;
-  --board-light: #ebecd0;
-  --board-dark: #6d8a52;
+  --board-light: #f2e2c9;
+  --board-dark: #b07d4e;
 }
 
 html,

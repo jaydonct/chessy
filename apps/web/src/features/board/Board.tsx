@@ -33,7 +33,14 @@ export const Board = memo(function Board({
   premoveColor = null,
 }: BoardProps) {
   const settings = useBoardSettings();
-  const chess = useMemo(() => new Chess(fen), [fen]);
+  // A bad or missing FEN must never throw: the whole app unmounts with it.
+  const chess = useMemo(() => {
+    try {
+      return new Chess(fen);
+    } catch {
+      return new Chess();
+    }
+  }, [fen]);
   const [selected, setSelected] = useState<Square | null>(null);
   const [dragFrom, setDragFrom] = useState<Square | null>(null);
   const [dragOver, setDragOver] = useState<Square | null>(null);

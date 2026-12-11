@@ -39,3 +39,4 @@ Next: Board premoves.
 - Fix: drag shows a ghost piece under the cursor; pointer capture on the grid; drag vs click disambiguated.
 - Fix: analysis stuck on 'Thinking': the unmount cleanup left busyRef true and the queue populated; also no search starts before uciok.
 - A: Accountless mode: guest identity created on first visit, persisted in localStorage, server-side profile auto-created via /api/guest. No login/register forms needed for default play.
+- Fix: puzzle crash (black screen) - Board threw on an empty FEN and unmounted the whole app; new Chess() now falls back to the start position.

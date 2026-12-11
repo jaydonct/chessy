@@ -86,7 +86,9 @@ export default function PuzzlesPage() {
         )}
 
         <Board
-          fen={state?.fen ?? puzzle?.fen ?? ''}
+          fen={
+            state?.fen ?? puzzle?.fen ?? 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+          }
           movable={playable ? undefined : null}
           lastMove={state?.lastMove as { from: Square; to: Square } | null}
           hintMoves={state?.hint ? [state.hint as Square] : []}

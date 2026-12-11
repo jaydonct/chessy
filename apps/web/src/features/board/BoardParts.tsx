@@ -137,13 +137,14 @@ export function Arrows({
           <marker
             key={i}
             id={`arrowhead-${i}`}
-            markerWidth="4"
-            markerHeight="4"
-            refX="2"
-            refY="2"
+            markerUnits="userSpaceOnUse"
+            markerWidth="3.2"
+            markerHeight="3.2"
+            refX="2.6"
+            refY="1.6"
             orient="auto"
           >
-            <path d="M0,0 L4,2 L0,4 z" fill={a.color ?? 'rgba(255,170,0,0.85)'} />
+            <path d="M0,0 L3.2,1.6 L0,3.2 z" fill={a.color ?? 'rgba(255,140,20,0.85)'} />
           </marker>
         ))}
       </defs>
@@ -157,8 +158,8 @@ export function Arrows({
             y1={from.y}
             x2={to.x}
             y2={to.y}
-            stroke={a.color ?? 'rgba(255,170,0,0.85)'}
-            strokeWidth="2.4"
+            stroke={a.color ?? 'rgba(255,140,20,0.85)'}
+            strokeWidth="2"
             strokeLinecap="round"
             markerEnd={`url(#arrowhead-${i})`}
           />

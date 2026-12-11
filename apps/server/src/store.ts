@@ -93,3 +93,16 @@ export function createUser(username: string, password: string): UserRecord {
   persist();
   return user;
 }
+
+export function createGuest(username: string): UserRecord {
+  const user: UserRecord = {
+    id: randomBytes(8).toString('hex'),
+    username,
+    passwordHash: '',
+    rating: { ...DEFAULT_RATING },
+    createdAt: new Date().toISOString(),
+  };
+  db.users.push(user);
+  persist();
+  return user;
+}
