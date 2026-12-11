@@ -1,4 +1,6 @@
 import { useBoardSettings, type BoardTheme, type PieceSet } from '@/features/board/boardSettings';
+import { useState } from 'react';
+import { useAuthStore } from '@/store/auth';
 import { useUiStore } from '@/store/ui';
 import { Card } from '@/components/ui/Card';
 
@@ -17,10 +19,37 @@ export default function SettingsPage() {
   const b = useBoardSettings();
   const { theme, toggleTheme } = useUiStore();
 
+  const user = useAuthStore((s) => s.user);
+  const rename = useAuthStore((s) => s.rename);
+  const authError = useAuthStore((s) => s.error);
+  const [name, setName] = useState('');
+
+  const saveName = async () => {
+    const clean = name.trim();
+    if (!clean) return;
+    await rename(clean);
+    setName('');
+  };
   return (
     <div className="mx-auto max-w-xl px-4 py-8">
       <h1 className="mb-4 text-2xl font-bold">Settings</h1>
       <Card>
+        <Row label="Your name">
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-content">{user?.username}</span>
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="New name"
+              maxLength={20}
+              className="w-32 rounded-lg bg-surface-3 px-2 py-1 text-sm"
+            />
+            <button onClick={() => void saveName()} className={select}>
+              Save
+            </button>
+          </div>
+        </Row>
+        {authError && <p className="mt-1 text-right text-xs text-red-400">{authError}</p>}
         <Row label="Theme">
           <button onClick={toggleTheme} className={select}>
             {theme === 'dark' ? 'Dark' : 'Light'}

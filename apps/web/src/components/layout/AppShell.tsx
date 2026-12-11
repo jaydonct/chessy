@@ -17,7 +17,6 @@ export function AppShell() {
   const { t } = useTranslation();
   const { theme, toggleTheme } = useUiStore();
   const user = useAuthStore((s) => s.user);
-  const logout = useAuthStore((s) => s.logout);
 
   return (
     <div className="flex min-h-full flex-col md:flex-row">
@@ -63,23 +62,6 @@ export function AppShell() {
           </NavLink>
         ))}
         <div className="mt-auto flex flex-col gap-1">
-          {user ? (
-            <>
-              <button
-                onClick={async () => await logout()}
-                className="rounded-lg px-3 py-2 text-left text-sm font-medium text-content-muted hover:text-content"
-              >
-                Log out
-              </button>
-            </>
-          ) : (
-            <Link
-              to="/login"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-content-muted hover:text-content"
-            >
-              Log in
-            </Link>
-          )}
           <NavLink
             to="/settings"
             className="rounded-lg px-3 py-2 text-sm font-medium text-content-muted hover:text-content"

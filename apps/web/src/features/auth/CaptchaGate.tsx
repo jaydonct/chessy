@@ -18,9 +18,9 @@ export function CaptchaGate() {
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-surface/90 p-4">
       <div className="w-full max-w-sm rounded-2xl border border-line bg-surface-2 p-6">
-        <h2 className="text-lg font-bold text-content">Pick your name</h2>
+        <h2 className="text-lg font-bold text-content">Welcome</h2>
         <p className="mt-1 text-sm text-content-muted">
-          No account, no email. This browser keeps your profile.
+          Pick a name to play. No account, no email. This browser keeps your profile.
         </p>
         <form
           className="mt-4 space-y-3"

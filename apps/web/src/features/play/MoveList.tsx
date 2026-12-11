@@ -1,11 +1,11 @@
 import type { HistoryEntry } from '@/lib/chess/game';
 
 const FIGURINE: Record<string, string> = {
-  k: '♚',
-  q: '♛',
-  r: '♜',
-  b: '♝',
-  n: '♞',
+  k: 'K',
+  q: 'Q',
+  r: 'R',
+  b: 'B',
+  n: 'N',
   p: '',
 };
 

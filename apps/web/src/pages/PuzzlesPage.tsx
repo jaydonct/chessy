@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { usePuzzle } from '@/features/puzzles/usePuzzle';
 import { usePuzzleRush } from '@/features/puzzles/usePuzzleRush';
 import { pickPuzzle, PUZZLE_THEMES, usePuzzles } from '@/features/puzzles/puzzles';
+import { IconClock, IconFlame } from '@/components/ui/icons';
 import type { Square } from '@/lib/chess/game';
 
 function fmt(sec: number) {
@@ -51,14 +52,17 @@ export default function PuzzlesPage() {
           <div className="mb-2 flex items-center gap-3 text-sm">
             {mode === 'rush' && (
               <span className="rounded bg-surface-2 px-2 py-1 font-semibold tabular-nums">
-                ⏱ {fmt(run.timeLeft)}
+                <IconClock className="mr-1 inline h-4 w-4" />
+                {fmt(run.timeLeft)}
               </span>
             )}
             <span className="rounded bg-surface-2 px-2 py-1 font-semibold tabular-nums">
               {mode === 'rush' ? `Score ${run.score}` : `Streak ${run.combo}`}
             </span>
             {run.combo > 1 && (
-              <span className="rounded bg-accent/20 px-2 py-1 text-accent">🔥 x{run.combo}</span>
+              <span className="rounded bg-accent/20 px-2 py-1 text-accent">
+                <IconFlame className="mr-1 inline h-4 w-4" />x{run.combo}
+              </span>
             )}
             <span className="ml-auto text-content-muted">
               Best {mode === 'rush' ? run.stats.bestRush : run.stats.bestStreak}

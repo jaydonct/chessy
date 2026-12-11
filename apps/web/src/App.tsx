@@ -3,7 +3,6 @@ import { Route, Routes } from 'react-router-dom';
 import { useAuthStore } from '@/store/auth';
 import { AppShell } from '@/components/layout/AppShell';
 import { Landing } from '@/pages/Landing';
-import { useSmoothScroll } from '@/lib/ui/useSmoothScroll';
 import { CaptchaGate } from '@/features/auth/CaptchaGate';
 
 const PlayHub = lazy(() => import('@/pages/PlayHub'));
@@ -20,10 +19,8 @@ const LobbyPage = lazy(() => import('@/pages/LobbyPage'));
 const OnlineGamePage = lazy(() => import('@/pages/OnlineGamePage'));
 const LeaderboardPage = lazy(() => import('@/pages/LeaderboardPage'));
 const ProfilePage = lazy(() => import('@/pages/ProfilePage'));
-const LoginPage = lazy(() => import('@/pages/LoginPage'));
 
 export function App() {
-  useSmoothScroll();
   const refresh = useAuthStore((s) => s.refresh);
   useEffect(() => {
     void refresh();
@@ -49,8 +46,6 @@ export function App() {
           <Route path="/profile/:username" element={<ProfilePage />} />
           <Route path="/play/online" element={<LobbyPage />} />
           <Route path="/play/online/:id" element={<OnlineGamePage />} />
-          <Route path="/login" element={<LoginPage mode="login" />} />
-          <Route path="/register" element={<LoginPage mode="register" />} />
         </Route>
       </Routes>
     </Suspense>

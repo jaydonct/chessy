@@ -43,3 +43,6 @@ Next: Board premoves.
 - Fix: analysis arrowhead was scaled by strokeWidth (markerUnits default), so it covered a whole square; now userSpaceOnUse + 3.2 units.
 - A: Orange theme (accent #f97316, warm boards) + landing page restructured like taketaketake: hero, Play/Study sections, daily-puzzle block
 - A: Captcha gate: GET /api/captcha issues a one-shot arithmetic challenge; /api/guest requires it for new identities (renames exempt). CaptchaGate modal on first visit.
+- Fix: scroll felt like concrete - my scroll-interception hook fought native scrolling; deleted it (native scroll needs no helper).
+- A: No emoji in UI: new line-icon set (clock, flame) in components/ui/icons.tsx, figurines replaced with letters, gate copy cleaned.
+- A: Login/register pages removed; one accountless flow with the captcha gate plus a name field in Settings.
