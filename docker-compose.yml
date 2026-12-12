@@ -1,8 +1,12 @@
 # Single service: the API serves the built web app on :3001.
 # Postgres/Redis are unused - the store is a JSON file kept on a volume.
+# The Dockerfile lives in docker/ so hosts that auto-detect Node.js are not
+# blocked by seeing one at the repository root.
 services:
   app:
-    build: .
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
     image: chessarena
     ports:
       - '${PORT:-3001}:3001'
