@@ -35,7 +35,9 @@ export default function AnalysisPage() {
       {
         from: best.pv[0].slice(0, 2) as Square,
         to: best.pv[0].slice(2, 4) as Square,
-        color: 'rgba(120,220,120,0.85)',
+        color: 'rgba(120,220,120,0.9)',
+        // Bigger head, tucked further into the destination square.
+        headSize: 7,
       },
     ];
   }, [best]);

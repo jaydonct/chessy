@@ -57,3 +57,4 @@ Next: Board premoves.
 - Fix: captcha challenge can retry on same question (check answer first, delete only on success).
 - A: Split Sign up and Log in tabs; password now 4-12 chars (required, not optional).
 - A: Login with password restores profiles from other browsers with same name+password.
+- A: Analysis arrow head is now 7 units (only the analysis arrow; user-drawn arrows stay 4.4) and reaches further into the destination square.

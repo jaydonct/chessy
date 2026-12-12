@@ -122,7 +122,7 @@ export function Arrows({
   arrows,
   orientation,
 }: {
-  arrows: { from: Square; to: Square; color?: string }[];
+  arrows: { from: Square; to: Square; color?: string; headSize?: number }[];
   orientation: Color;
 }) {
   if (arrows.length === 0) return null;
@@ -138,13 +138,16 @@ export function Arrows({
             key={i}
             id={`arrowhead-${i}`}
             markerUnits="userSpaceOnUse"
-            markerWidth="4.4"
-            markerHeight="4.4"
-            refX="3.9"
-            refY="2.2"
+            markerWidth={a.headSize ?? 4.4}
+            markerHeight={a.headSize ?? 4.4}
+            refX={(a.headSize ?? 4.4) - 0.5}
+            refY={(a.headSize ?? 4.4) / 2}
             orient="auto"
           >
-            <path d="M0,0 L4.4,2.2 L0,4.4 z" fill={a.color ?? 'rgba(255,140,20,0.85)'} />
+            <path
+              d={`M0,0 L${a.headSize ?? 4.4},${(a.headSize ?? 4.4) / 2} L0,${a.headSize ?? 4.4} z`}
+              fill={a.color ?? 'rgba(255,140,20,0.85)'}
+            />
           </marker>
         ))}
       </defs>
