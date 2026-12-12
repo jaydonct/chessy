@@ -47,7 +47,7 @@ export const useBoardSettings = create<BoardSettings>()(
       setBoardSize: (boardSize) => set({ boardSize }),
       setMoveAnimation: (moveAnimation) => set({ moveAnimation }),
     }),
-    { name: 'chessarena-board' },
+    { name: 'chessy-board' },
   ),
 );
 

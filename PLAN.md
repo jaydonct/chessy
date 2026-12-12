@@ -1,16 +1,16 @@
-# ChessArena — Plan
+# Chessy - Plan
 
 Chess.com-inspired chess platform, original branding, built phase by phase from
 `CHESS_CLONE_MASTER_PROMPT.md`.
 
-## Stack confirmation
+Stack confirmation
 
 - **Web**: Vite 8 + React 18 + TypeScript (strict), Tailwind CSS 4, Zustand, React Router v6, chess.js 1.4, Stockfish WASM (`stockfish` npm, v19) in a Web Worker, Vitest + React Testing Library, Playwright (Phase 8).
 - **Package manager**: npm (pnpm not installed on this machine; npm workspaces give the same layout).
 - **Backend (Phase 6)**: Node + Express + TypeScript + Socket.IO + Prisma + PostgreSQL, JWT httpOnly cookies, Zod schemas in `packages/shared`. Redis optional, in-memory fallback.
 - **Pieces/sounds**: open-licensed (cburnett, GPL/CC) with attribution in `CREDITS.md`.
 
-## Folder tree
+  Folder tree
 
 ```
 /apps/web  React app (feature folders under src/features)
@@ -19,7 +19,7 @@ Chess.com-inspired chess platform, original branding, built phase by phase from
 /docs, /scripts, /public
 ```
 
-## Phase order
+Phase order
 
 1. Foundation (scaffold, routing, theme, brand config, i18n scaffold)
 2. Board & local play (board component, chess.js wrapper, clocks, sounds, PGN/FEN)
@@ -31,7 +31,7 @@ Chess.com-inspired chess platform, original branding, built phase by phase from
 8. Polish & ship (PWA, a11y, e2e, Docker)
 9. Stretch (variants, tournaments, board editor)
 
-## Risks
+   Risks
 
 - **Stockfish WASM loading in Vite dev** — known friction; mitigation: copy wasm files via Vite `public/` and load worker from there; fallback documented in DECISIONS.md if broken.
 - **Puzzle dataset size** — ship a small curated subset (~2,000) via import script; full Lichess DB stays external.

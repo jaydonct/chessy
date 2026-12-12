@@ -29,7 +29,7 @@ export const useUiStore = create<UiState>()(
       toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
     }),
     {
-      name: 'chessarena-ui',
+      name: 'chessy-ui',
       onRehydrateStorage: () => (state) => {
         document.documentElement.classList.toggle('light', state?.theme === 'light');
       },

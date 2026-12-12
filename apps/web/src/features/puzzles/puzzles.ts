@@ -56,7 +56,7 @@ export interface PuzzleRushStats {
   currentStreak: number;
 }
 
-const STATS_KEY = 'chessarena-puzzle-stats';
+const STATS_KEY = 'chessy-puzzle-stats';
 
 export function loadPuzzleStats(): PuzzleRushStats {
   const raw = localStorage.getItem(STATS_KEY);

@@ -51,7 +51,7 @@ export function PgnPanel({ pgn, fen }: { pgn: string; fen: string }) {
                 const blob = new Blob([pgn], { type: 'application/x-chess-pgn' });
                 const a = document.createElement('a');
                 a.href = URL.createObjectURL(blob);
-                a.download = 'chessarena-game.pgn';
+                a.download = 'chessy-game.pgn';
                 a.click();
               }}
             >

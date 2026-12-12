@@ -12,7 +12,7 @@ interface AuthState {
   logout: () => Promise<void>;
 }
 
-const NAME_KEY = 'chessarena-name';
+const NAME_KEY = 'chessy-name';
 
 export function randomName(): string {
   const adjectives = ['Quiet', 'Swift', 'Bold', 'Calm', 'Sharp', 'Brave', 'Clever', 'Keen'];

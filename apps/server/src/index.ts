@@ -20,10 +20,10 @@ import {
 import { setupRealtime } from './realtime.ts';
 
 const PORT = Number(process.env.PORT ?? 3001);
-const SECRET = process.env.CHESSARENA_SECRET ?? 'dev-secret-change-me';
-const ALLOWED = (
-  process.env.CHESSARENA_ORIGIN ?? 'http://localhost:5173,http://localhost:5199'
-).split(',');
+const SECRET = process.env.CHESSY_SECRET ?? 'dev-secret-change-me';
+const ALLOWED = (process.env.CHESSY_ORIGIN ?? 'http://localhost:5173,http://localhost:5199').split(
+  ',',
+);
 
 const app = express();
 app.use(express.json({ limit: '256kb' }));
@@ -293,6 +293,6 @@ const server = createServer(app);
 setupRealtime(server, (req) => authFromCookie(req as express.Request));
 
 server.listen(PORT, () => {
-  console.log(`ChessArena server on http://localhost:${PORT}`);
+  console.log(`chessy server on http://localhost:${PORT}`);
   persist();
 });

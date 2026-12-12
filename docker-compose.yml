@@ -7,15 +7,15 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
-    image: chessarena
+    image: chessy
     ports:
       - '${PORT:-3001}:3001'
     environment:
       PORT: 3001
       # Fails fast instead of silently shipping the dev default.
-      CHESSARENA_SECRET: ${CHESSARENA_SECRET:?set CHESSARENA_SECRET in .env}
-      CHESSARENA_ORIGIN: ${CHESSARENA_ORIGIN:-http://localhost:3001}
-      CHESSARENA_DB: /app/data/db.json
+      CHESSY_SECRET: ${CHESSY_SECRET:?set CHESSY_SECRET in .env}
+      CHESSY_ORIGIN: ${CHESSY_ORIGIN:-http://localhost:3001}
+      CHESSY_DB: /app/data/db.json
     volumes:
       - data:/app/data
     restart: unless-stopped

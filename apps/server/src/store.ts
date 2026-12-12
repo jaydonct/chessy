@@ -40,7 +40,7 @@ export interface ReportRecord {
   createdAt: string;
 }
 
-const DB_PATH = process.env.CHESSARENA_DB ?? 'data/db.json';
+const DB_PATH = process.env.CHESSY_DB ?? 'data/db.json';
 
 function load(): Db {
   if (!existsSync(DB_PATH)) return { users: [], games: [], reports: [] };

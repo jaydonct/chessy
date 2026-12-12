@@ -1,6 +1,6 @@
 // Single source of truth for branding — rename the app here.
 export const brand = {
-  name: 'ChessArena',
+  name: 'Chessy',
   tagline: 'Play. Analyse. Improve.',
-  url: 'https://chessarena.example',
+  url: 'https://chessy.example',
 } as const;

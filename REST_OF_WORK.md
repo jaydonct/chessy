@@ -16,8 +16,8 @@ npm run typecheck && npm run test && npm run build
 cd apps/server && npx tsc --noEmit
 ```
 
-Env: copy `.env.example` to `.env` (server: PORT, CHESSARENA_SECRET,
-CHESSARENA_ORIGIN, CHESSARENA_DB; web: VITE_API_BASE).
+Env: copy `.env.example` to `.env` (server: PORT, CHESSY_SECRET,
+CHESSY_ORIGIN, CHESSY_DB; web: VITE_API_BASE).
 
 ## P0 - broken or non-compliant
 
@@ -26,7 +26,7 @@ All five are done (verified: lint, both typechecks, 33 tests, build):
 1. `npm run lint` works: ESLint 9 flat config in `eslint.config.js` with
    @typescript-eslint, react-hooks, react-refresh and globals.
 2. `docker-compose.yml` added: one `app` service, published on `${PORT:-3001}`,
-   JSON store on the `data` volume. `CHESSARENA_SECRET` is required (`:?`) so it
+   JSON store on the `data` volume. `CHESSY_SECRET` is required (`:?`) so it
    cannot start with the dev default. Postgres/Redis are deliberately absent.
 3. `docs/review-classification.md` added, matching `classify.ts`.
 4. ESLint + Prettier (`.prettierrc.json`, `.prettierignore`) + Husky
@@ -57,7 +57,7 @@ blindfold/coordinate trainer, Google OAuth, Redis matchmaking (currently a simpl
 
 - Server writes `apps/server/data/db.json` unencrypted; passwords are scrypt-hashed but
   game data is not sensitive. Do not commit that file (already gitignored).
-- `CHESSARENA_SECRET` defaults to `dev-secret-change-me`; must be set in production.
+- `CHESSY_SECRET` defaults to `dev-secret-change-me`; must be set in production.
 - The engine worker path `/stockfish/stockfish.js` is a classic worker; if you swap builds,
   keep the sibling `stockfish.wasm` filename (the loader looks for it).
 - Chat is unmoderated and ephemeral (kept in client memory only, 100 messages).

@@ -1,6 +1,6 @@
 {
-  "name": "ChessArena",
-  "short_name": "ChessArena",
+  "name": "Chessy",
+  "short_name": "Chessy",
   "description": "Play, analyse and learn chess.",
   "start_url": "/",
   "display": "standalone",

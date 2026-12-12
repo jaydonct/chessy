@@ -1,5 +1,5 @@
 {
-  "name": "chessarena",
+  "name": "chessy",
   "private": true,
   "type": "module",
   "version": "0.1.0",
@@ -8,16 +8,16 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run dev -w @chessarena/web",
-    "build": "npm run build -w @chessarena/web",
+    "dev": "npm run dev -w @chessy/web",
+    "build": "npm run build -w @chessy/web",
     "lint": "eslint .",
     "format": "prettier --write .",
     "prepare": "husky",
-    "typecheck": "npm run typecheck -w @chessarena/web",
-    "test": "npm run test -w @chessarena/web",
-    "dev:server": "npm run dev -w @chessarena/server",
-    "start:server": "npm run start -w @chessarena/server",
-    "typecheck:server": "npm run typecheck -w @chessarena/server"
+    "typecheck": "npm run typecheck -w @chessy/web",
+    "test": "npm run test -w @chessy/web",
+    "dev:server": "npm run dev -w @chessy/server",
+    "start:server": "npm run start -w @chessy/server",
+    "typecheck:server": "npm run typecheck -w @chessy/server"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

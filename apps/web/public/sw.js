@@ -1,6 +1,6 @@
 // Minimal offline shell: cache the app page + assets after first visit, serve
 // them when the network is gone. Game data and the API stay network-only.
-const CACHE = 'chessarena-v1';
+const CACHE = 'chessy-v1';
 
 self.addEventListener('install', () => self.skipWaiting());
 
